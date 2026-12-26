@@ -15,3 +15,4 @@ import QuantumGR.PageCurveAndQuantumJeans
 import QuantumGR.HolographicQECCAndGrandConvergence
 import QuantumGR.LorentzProtectionAndNonlinearRegge
 import QuantumGR.PageWoottersAndComplexity
+import QuantumGR.AsymptoticSafetyAndWEP

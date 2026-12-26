@@ -15,12 +15,13 @@ import QuantumGR.PageCurveAndQuantumJeans
 import QuantumGR.HolographicQECCAndGrandConvergence
 import QuantumGR.LorentzProtectionAndNonlinearRegge
 import QuantumGR.PageWoottersAndComplexity
+import QuantumGR.AsymptoticSafetyAndWEP
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (450 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9).
+formal verification suite (480 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -544,3 +545,37 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.krylov_uniform_strict_mono
 #print axioms QuantumGR.krylovSatTime_pos
 #print axioms QuantumGR.classical_wormhole_exceeds_quantum_ceiling
+
+-- ============================================================================
+-- 18. QuantumGR.AsymptoticSafetyAndWEP (30 public theorems — Wave 10)
+-- ============================================================================
+#print axioms QuantumGR.spectralDim_classical_ir
+#print axioms QuantumGR.spectralDim_uv_fixed_point
+#print axioms QuantumGR.spectralDim_pos
+#print axioms QuantumGR.spectralDim_strict_mono
+#print axioms QuantumGR.spectralDim_ge_two
+#print axioms QuantumGR.spectralDim_le_four
+#print axioms QuantumGR.spectralDim_in_two_to_four
+#print axioms QuantumGR.betaG_gaussian_fixed_point
+#print axioms QuantumGR.betaG_uv_fixed_point
+#print axioms QuantumGR.betaG_zero_iff
+#print axioms QuantumGR.betaG_pos_canonical
+#print axioms QuantumGR.runningG_gaussian_ir_const
+#print axioms QuantumGR.runningG_uv_antiscreening
+#print axioms QuantumGR.runningG_uv_vanishes
+#print axioms QuantumGR.lambdaDim_gaussian_const
+#print axioms QuantumGR.spectralDim_diff_four
+#print axioms QuantumGR.classical_wep_mass_independent
+#print axioms QuantumGR.classical_wep_two_masses_equal
+#print axioms QuantumGR.airyScaleCube_pos
+#print axioms QuantumGR.airyScaleCube_zero_hbar
+#print axioms QuantumGR.airyScaleCube_mass_ratio
+#print axioms QuantumGR.airyScaleCube_strict_anti_mono_mass
+#print axioms QuantumGR.airyScaleCube_strict_anti_mono_g
+#print axioms QuantumGR.airyScaleCube_double_mass_quarters
+#print axioms QuantumGR.airyEnergyCube_proportional_m
+#print axioms QuantumGR.wepRatioCube_pos
+#print axioms QuantumGR.wepRatioCube_vanishes_macro_mass
+#print axioms QuantumGR.wepRatioCube_vanishes_macro_height
+#print axioms QuantumGR.cowPhase_pos
+#print axioms QuantumGR.cowPhase_mass_quadratic_violation
