@@ -12,12 +12,13 @@ import QuantumGR.CosmologyAndCausalSets
 import QuantumGR.DarkSectorAndModifiedGR
 import QuantumGR.BMVAndSuperfluidBridge
 import QuantumGR.PageCurveAndQuantumJeans
+import QuantumGR.HolographicQECCAndGrandConvergence
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (371 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4 + 20 Wave 5 + 19 Wave 6).
+formal verification suite (402 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4 + 20 Wave 5 + 19 Wave 6 + 31 Wave 7).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -450,3 +451,38 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.fR_lensing_over_dyn_eq_inv_mu
 #print axioms QuantumGR.fR_mu_bounds
 #print axioms QuantumGR.fR_eta_bounds
+
+-- ============================================================================
+-- 15. QuantumGR.HolographicQECCAndGrandConvergence (31 public theorems — Wave 7)
+-- ============================================================================
+#print axioms QuantumGR.harlowRT_wedge_ge_area
+#print axioms QuantumGR.harlowRT_wedge_sub_outside
+#print axioms QuantumGR.harlowRT_pure_bulk_eq
+#print axioms QuantumGR.harlowRT_wedge_strict_mono
+#print axioms QuantumGR.wedge_mutual_info_inside
+#print axioms QuantumGR.wedge_mutual_info_outside
+#print axioms QuantumGR.wedge_mutual_info_jump
+#print axioms QuantumGR.complementary_recovery_sum
+#print axioms QuantumGR.bulk_entropy_diff_uv_finite
+#print axioms QuantumGR.qeccStep_nonneg
+#print axioms QuantumGR.qeccStep_pos
+#print axioms QuantumGR.qeccStep_fixed_zero
+#print axioms QuantumGR.qeccStep_fixed_threshold
+#print axioms QuantumGR.qeccStep_subthreshold_contracts
+#print axioms QuantumGR.qeccStep_superthreshold_expands
+#print axioms QuantumGR.qeccStep_mono
+#print axioms QuantumGR.qeccIter_zero
+#print axioms QuantumGR.qeccIter_succ
+#print axioms QuantumGR.qeccIter_nonneg
+#print axioms QuantumGR.qeccIter_exact_doubly_exp
+#print axioms QuantumGR.qeccIter_subthreshold_strict_decay
+#print axioms QuantumGR.mesoError_nonneg
+#print axioms QuantumGR.mesoError_pos
+#print axioms QuantumGR.mesoError_ge_uv
+#print axioms QuantumGR.mesoError_ge_ir
+#print axioms QuantumGR.mesoError_am_gm_floor
+#print axioms QuantumGR.mesoError_optimal_geometric_mean
+#print axioms QuantumGR.mesoError_macroscopic_vanishes
+#print axioms QuantumGR.mesoError_uv_quarters_on_doubling
+#print axioms QuantumGR.mesoError_ir_quarters_on_halving
+#print axioms QuantumGR.mesoError_plus_relative_entropy_floor
