@@ -6,19 +6,19 @@ An intensive theoretical, computational, and machine-checked formal verification
 >
 > **Extended Hypothesis:** *"Also, it's possible that Einstein's GR is wrong — assume this as a possibility, and explore how quantum mechanics scaling up could explain what we perceive as dark energy and dark matter."*
 
-![Grand Multi-Scale Synthesis Across 21 Experiments and 421 Lean 4 Theorems](plots/exp20_grand_synthesis_quantum_to_gr.png)
+![Grand Multi-Scale Synthesis Across 24 Experiments and 500 Lean 4 Theorems](plots/exp20_grand_synthesis_quantum_to_gr.png)
 
 ---
 
 ## Executive Verdict (Strict Epistemic Honesty)
 
-> **We do NOT claim to have solved quantum gravity.** See [`AUDIT.md`](AUDIT.md) for the complete 5-tier epistemic classification (`LEAN-VERIFIED`, `PROVEN-ANALYTICAL`, `NUMERICAL-TOY`, `LITERATURE-BRIDGE`, `OPEN-OBSTRUCTION`) and 12 explicitly triggered failure modes.
+> **We do NOT claim to have solved quantum gravity.** See [`AUDIT.md`](AUDIT.md) for the complete 5-tier epistemic classification (`LEAN-VERIFIED`, `PROVEN-ANALYTICAL`, `NUMERICAL-TOY`, `LITERATURE-BRIDGE`, `OPEN-OBSTRUCTION`) and 15 explicitly triggered failure modes.
 
-1. **Does QM scaling up converge to Einstein's GR?** **Yes — across a vast mesoscopic attractor valley** ($L_* = \sqrt{\ell_P L_H} \approx 47\,\mu\text{m}$, residual $O(a/\mathcal{R}_c)$, verified across 15 independent scaling laws to **`0.095%` median relative error** and **421 zero-sorry Lean 4 theorems**): unitary wavepackets converge to GR geodesics & $4GM/c^2b$ light bending, area-law entanglement equilibrium yields $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G_{\text{eff}} T_{\mu\nu}$ with $G_{\text{eff}} = 1/(4\eta)$, Sakharov heat kernels isolate $\int\sqrt{g}\,R$ in the IR, holographic QECC stabilizes bulk geometry doubly exponentially, and Lorentzian causal sets recover $D = 4.006 \pm 0.057$ and the smeared Einstein-Hilbert action.
-2. **Are we close to solving full quantum gravity?** **No.** Four fundamental barriers remain open and are rigorously proven/stress-tested here: (i) Weinberg-Witten spin-2 obstruction on fixed Minkowski backgrounds, (ii) Collins-Perez-Sudarsky 1-loop UV$\to$IR lattice Lorentz violation (`+17.8` orders of magnitude above clock bounds without causal-set/custodial protection), (iii) non-perturbative background-independent Lorentzian emergence & strong-field backreaction, and (iv) black-hole unitarity / macroscopic superposition dynamics (testable via BMV tabletop interferometry).
+1. **Does QM scaling up converge to Einstein's GR?** **Yes — across a vast mesoscopic attractor valley** ($L_* = \sqrt{\ell_P L_H} \approx 47.06\,\mu\text{m}$, residual $O(a/\mathcal{R}_c)$, verified across 17 independent scaling laws to **`0.084%` median relative error**, 14 invariants `≤ 1.49 × 10⁻¹²`, and **500 / 500 zero-sorry Lean 4 theorems**): unitary wavepackets converge to GR geodesics & $4GM/c^2b$ light bending, timeless Page-Wootters states recover Schrödinger flow & gravitational redshift, microscopic GRANIT Airy mass-dependence converges smoothly onto Einstein's Weak Equivalence Principle, area-law entanglement equilibrium yields $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G_{\text{eff}} T_{\mu\nu}$ with $G_{\text{eff}} = 1/(4\eta)$, Sakharov heat kernels isolate $\int\sqrt{g}\,R$ in the IR, holographic QECC stabilizes bulk geometry doubly exponentially, Lorentzian causal sets recover $D = 4.006 \pm 0.057$, 4D Reuter-Litim FRG flows from a UV fixed point ($d_s = 2$) to a classical 4D GR plateau ($d_s = 4$), and quantum regular-core black holes resolve Einstein's $r=0$ singularity while matching Schwarzschild at large $r$.
+2. **Are we close to solving full quantum gravity?** **No.** Deep barriers remain open and are rigorously proven/stress-tested here: (i) Weinberg-Witten spin-2 obstruction on fixed Minkowski backgrounds, (ii) Collins-Perez-Sudarsky 1-loop UV$\to$IR lattice Lorentz violation (`+17.8` orders of magnitude above clock bounds without causal-set/custodial protection), (iii) non-perturbative background-independent Lorentzian emergence & strong-field backreaction, and (iv) black-hole unitarity, wormhole complexity saturation, and macroscopic superposition dynamics (testable via BMV tabletop interferometry).
 3. **Could Einstein's GR be wrong, and could QM scale-up explain Dark Energy & Dark Matter?**
    - **Where GR can still fail (`Exp 14`):** Precision Solar-System PPN, LLR, and GW170817 lock GR down to $10^{-5}\text{–}10^{-16}$ at intermediate scales, leaving **two open windows**: **IR ultra-low acceleration / Hubble curvature (Dark Matter & Dark Energy)** and **UV black-hole horizons / Planck singularities**.
-   - **Dark Energy — genuinely possible (`Exp 13`, `Exp 16`):** Naive QFT + GR fails by **$10^{121}\text{–}10^{122}\times$**. Unimodular/Jacobson null-cone decoupling ($T^{\text{vac}}_{\mu\nu}k^\mu k^\nu \equiv 0$) stops UV vacuum energy from gravitating; Cohen-Kaplan-Nelson holographic UV-IR bounds automatically hit $\rho_{\text{DE}} \sim H_0^2 M_P^2$ (`1.46×` observed); and non-local traceless `RT` ($\Lambda \equiv 0, \dot{G}/G \equiv 0, c_{\text{GW}}=c$) / Barrow fractal horizons / Running Vacuum drive cosmic acceleration with testable evolving $w(z) \neq -1$ (confronted against DESI BAO).
+   - **Dark Energy — genuinely possible (`Exp 13`, `Exp 16`, `Exp 23`, `Exp 24`):** Naive QFT + GR fails by **$10^{121}\text{–}10^{122}\times$**. Unimodular/Jacobson null-cone decoupling ($T^{\text{vac}}_{\mu\nu}k^\mu k^\nu \equiv 0$) stops UV vacuum energy from gravitating; Cohen-Kaplan-Nelson holographic UV-IR bounds automatically hit $\rho_{\text{DE}} \sim H_0^2 M_P^2$ (`1.46×` observed); non-local traceless `RT` ($\Lambda \equiv 0, \dot{G}/G \equiv 0, c_{\text{GW}}=c$) & Barrow fractal horizons drive cosmic acceleration without bare $\Lambda$; and Asymptotic Safety Type IIIa flows + Swampland thawing quintessence ($\lambda \in [0.5, 0.9]$, $w_0 \in [-0.96, -0.84]$) predict evolving $w(z) > -1$ qualitatively aligned with DESI BAO hints.
    - **Dark Matter — sharp empirical fork (`Exp 12`, `Exp 16`, `Exp 18`):** Pure modified GR (Verlinde de Sitter entanglement displacement) nails flat rotation curves & BTFR (`3.999` vs exact `4.000`), but naive additive form violates Saturn ephemerides by `+5.11` dex and baryon-locked modified GR fails the Bullet Cluster & CMB 3rd peak. Macroscopic quantum wave matter (Fuzzy/BEC solitons) passes the Bullet Cluster and cures NFW cusps, but $10^{-22}\text{ eV}$ hits Lyman-$\alpha$ tension. **Superfluid DM (`Exp 16`)** bridges both via a BEC phase transition at $M_* \approx 2\times 10^{14} M_\odot$ (MOND phonons inside galaxies $\leftrightarrow$ collisionless CDM in clusters).
 
 ---
@@ -28,17 +28,17 @@ An intensive theoretical, computational, and machine-checked formal verification
 | File / Directory | Purpose |
 |---|---|
 | [`PLAN.md`](PLAN.md) | Research architecture, 5-tier epistemic policy, and multi-wave roadmap |
-| [`THEORY.md`](THEORY.md) | Formal mathematical synthesis of the 4 core QM$\to$GR convergence mechanisms & no-go theorems |
+| [`THEORY.md`](THEORY.md) | Formal mathematical synthesis of the core QM$\to$GR convergence mechanisms & no-go theorems |
 | [`BEYOND_GR_DARK_SECTOR.md`](BEYOND_GR_DARK_SECTOR.md) | Theoretical & observational analysis of Beyond-GR precision windows and QM scale-up Dark Matter / Dark Energy |
-| [`AUDIT.md`](AUDIT.md) | Complete formal epistemic audit of all 21 experiments, 421 Lean 4 theorems, axiom hygiene, and 12 failure modes |
-| `experiments/` | 21 deterministic, self-contained Python 3 / NumPy / SciPy simulations + zero-dependency dark-mode plotting library (`darkplot.py`) |
-| `plots/` | 24 visually inspected publication-grade dark-mode PNG figures (`exp1_*` through `exp21_*`) |
-| `results/` | Raw reproducible JSON numerical artifacts for all 21 experiments (`exp1_data.json` – `exp21_data.json`) |
-| `lean/` | Self-contained Lean 4 (`v4.37.1`, zero external dependencies) formal verification suite (**16 modules, 421 zero-sorry theorems**) |
+| [`AUDIT.md`](AUDIT.md) | Complete formal epistemic audit of all 24 experiments, 500 Lean 4 theorems, axiom hygiene, and 15 failure modes |
+| `experiments/` | 24 deterministic, self-contained Python 3 / NumPy / SciPy simulations + zero-dependency dark-mode plotting library (`darkplot.py`) |
+| `plots/` | 27 visually inspected publication-grade dark-mode PNG figures (`exp1_*` through `exp24_*`) |
+| `results/` | Raw reproducible JSON numerical artifacts for all 24 experiments (`exp1_data.json` – `exp24_data.json`) |
+| `lean/` | Self-contained Lean 4 (`v4.37.1`, zero external dependencies) formal verification suite (**19 library modules + `Audit.lean`, 8,156 lines, 500 / 500 zero-sorry theorems**) |
 
 ---
 
-## Complete Catalog of Numerical Experiments (`Exp 1 – Exp 21`)
+## Complete Catalog of Numerical Experiments (`Exp 1 – Exp 24`)
 
 | # | Experiment | Core Result | Script / Plot / Data |
 |---:|---|---|---|
@@ -61,29 +61,32 @@ An intensive theoretical, computational, and machine-checked formal verification
 | 17 | **Quantum Black-Hole Page Curve & GW Horizon Echoes** | 12-qubit Page curve err `0.0068 bits`, Hayden-Preskill `0.27→1.94 bits`, Regge-Wheeler QNM $0.3689-0.0890i$, echo cavity slope `2.0004` (`0.02%` err) | [code](experiments/exp17_quantum_black_hole_page_curve.py) · [fig](plots/exp17_quantum_black_hole_page_curve.png) · [json](results/exp17_data.json) |
 | 18 | **CMB 3rd-Peak Crucible, Fuzzy Jeans & Lensing Slip** | Tight-coupling CMB (CDM $z_{\text{eq}}=3430$ vs Baryons $536$), Fuzzy DM $k_{1/2}\propto m^{0.478}$ ($10^{-22}\text{ eV}$ `0.024` at $k=8$), $f(R)$ slip $\eta\to 0.501, \Sigma/\mu\to 0.750$ | [code](experiments/exp18_emergent_gravity_cmb_and_lensing.py) · [fig](plots/exp18_emergent_gravity_cmb_and_lensing.png) · [json](results/exp18_data.json) |
 | 19 | **Holographic Quantum Error Correction (ADH & HaPPY)** | 3-qutrit ADH & `[[5,1,3]]` HaPPY exact Harlow RT (`1e-15`), bulk erasure reconstruction (`5.7e-16`), `0→2 bit` wedge jump, doubly-exponential $1.86\times 10^{-42}$ error at $L=5$ | [code](experiments/exp19_quantum_error_correction_holography.py) · [fig](plots/exp19_quantum_error_correction_holography.png) · [json](results/exp19_data.json) |
-| 20 | **Grand 61-Decade Multi-Scale Convergence Synthesis** | Live meta-audit across corpus: 15 scaling laws median err `0.095%`, 11 invariants $\le 1.49\times 10^{-12}$, $L_*=47.06\,\mu\text{m}$ GR valley, 421/421 Lean suite | [code](experiments/exp20_grand_synthesis_quantum_to_gr.py) · [fig](plots/exp20_grand_synthesis_quantum_to_gr.png) · [json](results/exp20_data.json) |
+| 20 | **Grand 61-Decade Multi-Scale Convergence Synthesis** | Live meta-audit across corpus: 17 scaling laws median err `0.084%`, 14 invariants $\le 1.49\times 10^{-12}$, $L_*=47.06\,\mu\text{m}$ GR valley, **500/500 Lean suite** | [code](experiments/exp20_grand_synthesis_quantum_to_gr.py) · [fig](plots/exp20_grand_synthesis_quantum_to_gr.png) · [json](results/exp20_data.json) |
 | 21 | **CPS Lattice Lorentz Violation & Nonlinear Regge Closure** | 1-loop 3D lattice LIV plateau $c_{\text{CPS}}=11.2673$ (Ward err $2.0\times 10^{-8}$, **`+17.8 dex` clock violation**); 2+1D nonlinear Regge error `0.24% → 81.0%` near closure | [code](experiments/exp21_cps_lorentz_and_nonlinear_regge.py) · [fig](plots/exp21_cps_lorentz_and_nonlinear_regge.png) · [json](results/exp21_data.json) |
+| 22 | **Page-Wootters Emergent Time & Susskind Complexity** | Timeless WDW state (`3.7e-14`) $\to$ Schrödinger flow (`4.8e-15`) & exact GR redshift, clock entanglement (`7.8e-16`); chaotic GUE Krylov saturates at `0.967 × (D-1)/2` | [code](experiments/exp22_emergent_time_page_wootters_and_complexity.py) · [fig](plots/exp22_emergent_time_page_wootters_and_complexity.png) · [json](results/exp22_data.json) |
+| 23 | **Asymptotic Safety FRG Flow & Quantum WEP** | 4D Reuter-Litim UV FP $(0.7073, 0.1932)$ (`0.00e+00`), $d_s: 4.000\to 2.000$, $G$ plateau (`9.3e-5`); GRANIT Airy zeros (`2.5e-5`), WEP floor $\langle z\rangle_1\propto m^{-0.6667}$ | [code](experiments/exp23_asymptotic_safety_rg_and_wep.py) · [fig](plots/exp23_asymptotic_safety_rg_and_wep.png) · [json](results/exp23_data.json) |
+| 24 | **BH Singularity Resolution & Swampland Dark Energy** | Hayward regular BH core $K_{\max}=24/\ell^4$ (`3.5e-7`), Schwarzschild convergence `r^-2.9975`, remnant $M_c=1.299\,\ell_P$ ($T_H\to 0$); Swampland thawing ODE (`7.8e-11`, $w_0\in[-0.96,-0.84]$) | [code](experiments/exp24_singularity_resolution_and_swampland.py) · [fig](plots/exp24_singularity_resolution_and_swampland.png) · [json](results/exp24_data.json) |
 
 ---
 
 ## Reproducing All Results & Formal Proofs
 
-### 1. Machine-Check All 421 Lean 4 Theorems (Zero-Cache Build + Axiom Audit)
+### 1. Machine-Check All 500 Lean 4 Theorems (Zero-Cache Build + Axiom Audit)
 ```bash
 cd lean
 lake clean && lake build
 lake env lean QuantumGR/Audit.lean
 ```
-Expected result: `Build completed successfully (37 jobs)`, 421 `#print axioms` lines, **0 `sorry`, 0 `native_decide`, 0 custom axioms** (`171` strictly axiom-free, `250` standard core axioms only).
+Expected result: `Build completed successfully (43 jobs)`, 500 `#print axioms` lines, **0 `sorry`, 0 `native_decide`, 0 custom axioms** (`185` strictly axiom-free, `315` standard core axioms only).
 
 ### 2. Re-Run Numerical Experiments (Python 3 + NumPy + SciPy + Pillow)
 ```bash
 # Run any individual experiment (each regenerates its plot in plots/ and raw JSON in results/):
-python3 experiments/exp12_dark_matter_qm_scaleup.py
-python3 experiments/exp13_dark_energy_qm_scaleup.py
 python3 experiments/exp20_grand_synthesis_quantum_to_gr.py
-python3 experiments/exp21_cps_lorentz_and_nonlinear_regge.py
+python3 experiments/exp22_emergent_time_page_wootters_and_complexity.py
+python3 experiments/exp23_asymptotic_safety_rg_and_wep.py
+python3 experiments/exp24_singularity_resolution_and_swampland.py
 
-# Or reproduce all 21 experiments sequentially:
+# Or reproduce all 24 experiments sequentially:
 for f in $(ls experiments/exp*.py | sort -V); do python3 "$f" || exit 1; done
 ```
