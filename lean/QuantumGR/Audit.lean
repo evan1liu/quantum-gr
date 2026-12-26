@@ -13,12 +13,13 @@ import QuantumGR.DarkSectorAndModifiedGR
 import QuantumGR.BMVAndSuperfluidBridge
 import QuantumGR.PageCurveAndQuantumJeans
 import QuantumGR.HolographicQECCAndGrandConvergence
+import QuantumGR.LorentzProtectionAndNonlinearRegge
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (402 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4 + 20 Wave 5 + 19 Wave 6 + 31 Wave 7).
+formal verification suite (421 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -486,3 +487,26 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.mesoError_uv_quarters_on_doubling
 #print axioms QuantumGR.mesoError_ir_quarters_on_halving
 #print axioms QuantumGR.mesoError_plus_relative_entropy_floor
+
+-- ============================================================================
+-- 16. QuantumGR.LorentzProtectionAndNonlinearRegge (19 public theorems — Wave 8)
+-- ============================================================================
+#print axioms QuantumGR.cpsIRShift_pos
+#print axioms QuantumGR.cps_fine_tuning_bound
+#print axioms QuantumGR.cps_rules_out_unprotected_lattice
+#print axioms QuantumGR.planck_protected_liv_vanishes
+#print axioms QuantumGR.arrival_lag_exact
+#print axioms QuantumGR.arrival_lag_pos_of_speed_gap
+#print axioms QuantumGR.arrival_lag_zero_of_equal_speed
+#print axioms QuantumGR.speed_gap_from_arrival_lag
+#print axioms QuantumGR.conicalDeficit_pos
+#print axioms QuantumGR.conicalDeficit_add
+#print axioms QuantumGR.conical_closure_at_critical_mass
+#print axioms QuantumGR.conicalCircRatio_pos_iff
+#print axioms QuantumGR.conicalDeficit_lt_two_pi_iff
+#print axioms QuantumGR.nonlinear_regge_excess_identity
+#print axioms QuantumGR.nonlinear_regge_strictly_exceeds_linear
+#print axioms QuantumGR.nonlinear_regge_rel_err_eq_sq
+#print axioms QuantumGR.nonlinear_regge_unbounded_near_closure
+#print axioms QuantumGR.nonlinear_regge_weak_field_one_percent
+#print axioms QuantumGR.nonlinear_regge_strong_field_quarter_err
