@@ -1,0 +1,432 @@
+{
+  "experiment": "Exp 2: Exact Unitary Quantum Wavepacket -> GR Geodesic Convergence",
+  "total_runtime_sec": 47.762,
+  "part_a_radial_schwarzschild": {
+    "params": {
+      "GM": 45.0,
+      "c": 15.0,
+      "r_s": 0.4,
+      "L": 12.0,
+      "r_barrier_GR": 0.8,
+      "r_min_GR": 2.4,
+      "r_min_Newt": 3.2,
+      "omega0_GR": 1.4731391274719736,
+      "T_period_GR": 4.265167620632033,
+      "r0": 1.95,
+      "r0_tortoise": 2.491818265122124,
+      "p0": 0.0,
+      "T_orbit": 5.0,
+      "T_short_predispersive": 0.004
+    },
+    "max_gr_vs_newtonian_diff": 6.665307313292884,
+    "max_unitarity_err_overall": 1.1934897514720433e-13,
+    "fits": {
+      "coherent_total_all": {
+        "slope": 0.9549460127539688,
+        "prefactor": 1.8789614703490618,
+        "r2": 0.9976519302389184
+      },
+      "coherent_total_asymptotic": {
+        "slope": 0.9948573253855023,
+        "prefactor": 2.217521605915196,
+        "r2": 0.9999603739897378
+      },
+      "coherent_ehrenfest_remainder_asymptotic": {
+        "slope": 2.3894747354528154,
+        "prefactor": 21.38488715796296,
+        "r2": 0.9886960561031994
+      },
+      "wavelength_predispersive_all": {
+        "slope": 2.0017109761224945,
+        "prefactor": 3.677077322908711e-05,
+        "r2": 0.9999915922585629
+      }
+    },
+    "coherent_scaling_sqrt_hbar": [
+      {
+        "hbar_eff": 0.2,
+        "sigma0": 0.2605422249730523,
+        "nr": 1200,
+        "nt": 2083,
+        "max_traj_err": 0.368460481295378,
+        "max_ehrenfest_remainder": 0.17247582026192065,
+        "ehrenfest_correlation": 0.9930975232831012,
+        "max_unitarity_err": 4.440892098500626e-14,
+        "max_energy_rel_err": 8.15836235366986e-15
+      },
+      {
+        "hbar_eff": 0.1,
+        "sigma0": 0.18423117406387632,
+        "nr": 1200,
+        "nt": 4167,
+        "max_traj_err": 0.2226206366341139,
+        "max_ehrenfest_remainder": 0.07050106917593629,
+        "ehrenfest_correlation": 0.9826376763505966,
+        "max_unitarity_err": 1.1934897514720433e-13,
+        "max_energy_rel_err": 3.4883318943532607e-15
+      },
+      {
+        "hbar_eff": 0.05,
+        "sigma0": 0.13027111248652615,
+        "nr": 1200,
+        "nt": 7000,
+        "max_traj_err": 0.11377532374712773,
+        "max_ehrenfest_remainder": 0.017502569517782757,
+        "ehrenfest_correlation": 0.9955260245957611,
+        "max_unitarity_err": 5.728750807065808e-14,
+        "max_energy_rel_err": 8.926005707812469e-16
+      },
+      {
+        "hbar_eff": 0.025,
+        "sigma0": 0.09211558703193816,
+        "nr": 1600,
+        "nt": 7000,
+        "max_traj_err": 0.056613166083844924,
+        "max_ehrenfest_remainder": 0.0038290439503500667,
+        "ehrenfest_correlation": 0.9994155137354491,
+        "max_unitarity_err": 3.3306690738754696e-14,
+        "max_energy_rel_err": 3.333406555488724e-16
+      },
+      {
+        "hbar_eff": 0.0125,
+        "sigma0": 0.06513555624326307,
+        "nr": 1600,
+        "nt": 7000,
+        "max_traj_err": 0.02825176428727172,
+        "max_ehrenfest_remainder": 0.0008414293040217465,
+        "ehrenfest_correlation": 0.9999036515382876,
+        "max_unitarity_err": 8.704148513061227e-14,
+        "max_energy_rel_err": 2.2177257289423665e-16
+      },
+      {
+        "hbar_eff": 0.00625,
+        "sigma0": 0.04605779351596908,
+        "nr": 2200,
+        "nt": 8500,
+        "max_traj_err": 0.01421206521107754,
+        "max_ehrenfest_remainder": 8.14179093219132e-05,
+        "ehrenfest_correlation": 0.9999873342352087,
+        "max_unitarity_err": 1.000310945187266e-13,
+        "max_energy_rel_err": 4.430940728607014e-16
+      }
+    ],
+    "wavelength_scaling_hbar_predispersive": [
+      {
+        "hbar_eff": 0.2,
+        "sigma0": 0.18000000000000002,
+        "nr": 1800,
+        "nt": 160,
+        "max_traj_err": 1.4818613978118123e-06,
+        "max_ehrenfest_remainder": 3.475170818353554e-08,
+        "max_unitarity_err": 1.3322676295501878e-15,
+        "max_energy_rel_err": 9.421439126095831e-14
+      },
+      {
+        "hbar_eff": 0.1,
+        "sigma0": 0.09000000000000001,
+        "nr": 1800,
+        "nt": 160,
+        "max_traj_err": 3.648558712932015e-07,
+        "max_ehrenfest_remainder": 2.4525689125346636e-09,
+        "max_unitarity_err": 3.552713678800501e-15,
+        "max_energy_rel_err": 2.953281258794322e-14
+      },
+      {
+        "hbar_eff": 0.05,
+        "sigma0": 0.045000000000000005,
+        "nr": 1800,
+        "nt": 160,
+        "max_traj_err": 9.078414509033905e-08,
+        "max_ehrenfest_remainder": 1.556868742397157e-10,
+        "max_unitarity_err": 2.55351295663786e-15,
+        "max_energy_rel_err": 1.0613591523933862e-14
+      },
+      {
+        "hbar_eff": 0.025,
+        "sigma0": 0.022500000000000003,
+        "nr": 1800,
+        "nt": 160,
+        "max_traj_err": 2.2693487755631736e-08,
+        "max_ehrenfest_remainder": 8.756325451500765e-12,
+        "max_unitarity_err": 1.6653345369377348e-15,
+        "max_energy_rel_err": 7.448144207516679e-15
+      },
+      {
+        "hbar_eff": 0.0125,
+        "sigma0": 0.011250000000000001,
+        "nr": 3600,
+        "nt": 160,
+        "max_traj_err": 5.69699398766943e-09,
+        "max_ehrenfest_remainder": 1.8052871233511292e-12,
+        "max_unitarity_err": 4.773959005888173e-15,
+        "max_energy_rel_err": 2.7080577301801412e-15
+      },
+      {
+        "hbar_eff": 0.00625,
+        "sigma0": 0.005625000000000001,
+        "nr": 3600,
+        "nt": 160,
+        "max_traj_err": 1.4357848243662374e-09,
+        "max_ehrenfest_remainder": 1.6531199028036428e-11,
+        "max_unitarity_err": 4.884981308350689e-15,
+        "max_energy_rel_err": 1.4668161027615036e-15
+      }
+    ],
+    "elapsed_sec": 8.894
+  },
+  "part_b_2d_light_bending_shapiro_redshift": {
+    "params": {
+      "GM": 0.12,
+      "c": 1.0,
+      "r_s": 0.24,
+      "r_core": 1.0,
+      "x_start": -13.0,
+      "t_run": 26.0,
+      "b_ref": 6.5
+    },
+    "geo_ref_b6_5": {
+      "b": 6.5,
+      "theta_geo": 0.06832141411414906,
+      "theta_gr_inf": 0.07786144386494316,
+      "theta_gr_fin_1st": 0.066050007950763,
+      "theta_newt_inf": 0.03692307692307692,
+      "theta_newt_fin": 0.0330250039753815,
+      "shapiro_lag_geo": 0.724545318425946,
+      "dt_shapiro_arrival": 0.7389423619707713,
+      "dt_shapiro_analytic": 0.6929450280858288,
+      "dt_shapiro_log_approx": 0.6654212933375474,
+      "xf": 12.275454681574054,
+      "yf": 5.667170264015134
+    },
+    "deflection_convergence_fit": {
+      "slope": 1.0519480463579733,
+      "prefactor": 0.010905725622945351,
+      "r2": 0.9999417604008737
+    },
+    "max_energy_rel_err_overall": 3.480431268826757e-08,
+    "wavelength_sweep_b6_5": [
+      {
+        "k0": 2.0,
+        "b": 6.5,
+        "w0_y": 1.297998459167036,
+        "lambda_over_b": 0.483321946706122,
+        "k0_b": 13.0,
+        "theta_q": 0.07337806424522778,
+        "dt_shapiro_lag_q": 0.7220216513629918,
+        "dt_shapiro_arrival_q": 0.7371562366979268,
+        "xf": 12.051024489587048,
+        "yf": 5.582786297645303,
+        "x_flat_f": 12.77304614095004,
+        "energy_rel_err": 1.7316429817454264e-10,
+        "r_mid": 6.378654554559111,
+        "r_final": 13.281366424197584,
+        "redshift_q": -0.01083214890470019,
+        "redshift_gr": -0.009730373813430893,
+        "nt": 686,
+        "theta_err_vs_geo": 0.005056650131078713,
+        "theta_rel_err_vs_geo": 0.07401266786765034
+      },
+      {
+        "k0": 3.0,
+        "b": 6.5,
+        "w0_y": 1.0598113039593415,
+        "lambda_over_b": 0.32221463113741466,
+        "k0_b": 19.5,
+        "theta_q": 0.07163521987684703,
+        "dt_shapiro_lag_q": 0.7243520052308909,
+        "dt_shapiro_arrival_q": 0.7393564792797473,
+        "xf": 12.121503805432164,
+        "yf": 5.634203622317453,
+        "x_flat_f": 12.845855810663055,
+        "energy_rel_err": 6.113756621670408e-10,
+        "r_mid": 6.38170263871925,
+        "r_final": 13.366940748085986,
+        "redshift_q": -0.010510870970709574,
+        "redshift_gr": -0.009778754983571947,
+        "nt": 686,
+        "theta_err_vs_geo": 0.0033138057626979633,
+        "theta_rel_err_vs_geo": 0.048503178771466454
+      },
+      {
+        "k0": 4.5,
+        "b": 6.5,
+        "w0_y": 0.8653323061113574,
+        "lambda_over_b": 0.2148097540916098,
+        "k0_b": 29.25,
+        "theta_q": 0.07050037653844654,
+        "dt_shapiro_lag_q": 0.7317808401766861,
+        "dt_shapiro_arrival_q": 0.7468343398550072,
+        "xf": 12.163709200124947,
+        "yf": 5.649266984560417,
+        "x_flat_f": 12.895490040301633,
+        "energy_rel_err": 2.4984634401901482e-09,
+        "r_mid": 6.383839563588709,
+        "r_final": 13.411563628751445,
+        "redshift_q": -0.010250247801016799,
+        "redshift_gr": -0.009802099313542145,
+        "nt": 686,
+        "theta_err_vs_geo": 0.0021789624242974787,
+        "theta_rel_err_vs_geo": 0.03189281797734665
+      },
+      {
+        "k0": 6.5,
+        "b": 6.5,
+        "w0_y": 0.72,
+        "lambda_over_b": 0.14871444514034524,
+        "k0_b": 42.25,
+        "theta_q": 0.0697915550688527,
+        "dt_shapiro_lag_q": 0.7538730007968049,
+        "dt_shapiro_arrival_q": 0.7693308343036106,
+        "xf": 12.172903166928196,
+        "yf": 5.6568646015131305,
+        "x_flat_f": 12.926776167725,
+        "energy_rel_err": 2.7823785756206494e-08,
+        "r_mid": 6.387290932629035,
+        "r_final": 13.423102794483205,
+        "redshift_q": -0.010024208513866983,
+        "redshift_gr": -0.009799657259703443,
+        "nt": 705,
+        "theta_err_vs_geo": 0.0014701409547036443,
+        "theta_rel_err_vs_geo": 0.02151801120871684
+      },
+      {
+        "k0": 9.0,
+        "b": 6.5,
+        "w0_y": 0.6118823416311342,
+        "lambda_over_b": 0.1074048770458049,
+        "k0_b": 58.5,
+        "theta_q": 0.06935966752399102,
+        "dt_shapiro_lag_q": 0.752028935395403,
+        "dt_shapiro_arrival_q": 0.7674041437046091,
+        "xf": 12.194787688368635,
+        "yf": 5.660370073383356,
+        "x_flat_f": 12.946816623764038,
+        "energy_rel_err": 1.99664454891869e-08,
+        "r_mid": 6.386264110038217,
+        "r_final": 13.444427698196794,
+        "redshift_q": -0.009904048189399828,
+        "redshift_gr": -0.009816689732601636,
+        "nt": 976,
+        "theta_err_vs_geo": 0.001038253409841955,
+        "theta_rel_err_vs_geo": 0.015196603046114896
+      }
+    ],
+    "shapiro_impact_parameter_sweep": [
+      {
+        "b": 4.5,
+        "theta_q": 0.1116419040204961,
+        "theta_geo": 0.10723072385262752,
+        "theta_gr_inf": 0.11504424707623945,
+        "theta_newt_inf": 0.05333333333333333,
+        "dt_shapiro_lag_q": 0.9732365718408662,
+        "dt_shapiro_geo": 0.9349778773368094,
+        "dt_shapiro_arrival_q": 0.9984970798994934,
+        "dt_shapiro_arrival_geo": 0.9580122139985967,
+        "dt_shapiro_analytic": 0.8557016957963152,
+        "shapiro_rel_err": 0.040919358020569306,
+        "energy_rel_err": 2.4627454138160605e-08,
+        "r_mid": 4.3791601521284065,
+        "r_final": 12.36955946809408,
+        "redshift_q": -0.018363030768132393,
+        "redshift_gr": -0.017547142595830567
+      },
+      {
+        "b": 5.5,
+        "theta_q": 0.08648103756021938,
+        "theta_geo": 0.08409914865439388,
+        "theta_gr_inf": 0.09288085961301978,
+        "theta_newt_inf": 0.04363636363636363,
+        "dt_shapiro_lag_q": 0.8460991306113765,
+        "dt_shapiro_geo": 0.8144225500166051,
+        "dt_shapiro_arrival_q": 0.8652282322090045,
+        "dt_shapiro_arrival_geo": 0.832133822601719,
+        "dt_shapiro_analytic": 0.765773233143267,
+        "shapiro_rel_err": 0.038894527900934915,
+        "energy_rel_err": 2.4731630280571912e-08,
+        "r_mid": 5.381349264245988,
+        "r_final": 12.879538511863963,
+        "redshift_q": -0.013308656334609092,
+        "redshift_gr": -0.012899077414616822
+      },
+      {
+        "b": 6.5,
+        "theta_q": 0.0697915550688527,
+        "theta_geo": 0.06832141411414906,
+        "theta_gr_inf": 0.07786144386494316,
+        "theta_newt_inf": 0.03692307692307692,
+        "dt_shapiro_lag_q": 0.7538730007968049,
+        "dt_shapiro_geo": 0.724545318425946,
+        "dt_shapiro_arrival_q": 0.7693308343036106,
+        "dt_shapiro_arrival_geo": 0.7389423619707713,
+        "dt_shapiro_analytic": 0.6929450280858288,
+        "shapiro_rel_err": 0.04047736093937141,
+        "energy_rel_err": 2.7823785756206494e-08,
+        "r_mid": 6.387290932629035,
+        "r_final": 13.423102794483205,
+        "redshift_q": -0.010024208513866983,
+        "redshift_gr": -0.009799657259703443
+      },
+      {
+        "b": 8.0,
+        "theta_q": 0.05305882308891946,
+        "theta_geo": 0.05223569570770817,
+        "theta_gr_inf": 0.06265071880146639,
+        "theta_newt_inf": 0.03,
+        "dt_shapiro_lag_q": 0.6516827214339838,
+        "dt_shapiro_geo": 0.6234682436844903,
+        "dt_shapiro_arrival_q": 0.6636284183607107,
+        "dt_shapiro_arrival_geo": 0.6346226169350615,
+        "dt_shapiro_analytic": 0.6058364688412038,
+        "shapiro_rel_err": 0.04525407353990524,
+        "energy_rel_err": 3.1154305326961583e-08,
+        "r_mid": 7.898688180374101,
+        "r_final": 14.30805487571327,
+        "redshift_q": -0.006878457192420417,
+        "redshift_gr": -0.006782648277525283
+      },
+      {
+        "b": 9.5,
+        "theta_q": 0.04187511991873407,
+        "theta_geo": 0.041371014829876554,
+        "theta_gr_inf": 0.05240604989799278,
+        "theta_newt_inf": 0.02526315789473684,
+        "dt_shapiro_lag_q": 0.575688906791882,
+        "dt_shapiro_geo": 0.5476318363242694,
+        "dt_shapiro_arrival_q": 0.5853165236939396,
+        "dt_shapiro_arrival_geo": 0.5566096163638505,
+        "dt_shapiro_analytic": 0.5373547495374433,
+        "shapiro_rel_err": 0.05123345394952384,
+        "energy_rel_err": 3.480431268826757e-08,
+        "r_mid": 9.410470655898152,
+        "r_final": 15.26358616634269,
+        "redshift_q": -0.004924239552571152,
+        "redshift_gr": -0.0048781004424728325
+      }
+    ],
+    "gravitational_redshift": {
+      "b_values": [
+        4.5,
+        5.5,
+        6.5,
+        8.0,
+        9.5
+      ],
+      "redshift_quantum": [
+        -0.018363030768132393,
+        -0.013308656334609092,
+        -0.010024208513866983,
+        -0.006878457192420417,
+        -0.004924239552571152
+      ],
+      "redshift_gr_exact": [
+        -0.017547142595830567,
+        -0.012899077414616822,
+        -0.009799657259703443,
+        -0.006782648277525283,
+        -0.0048781004424728325
+      ],
+      "mean_rel_err": 0.024949540539317732
+    },
+    "elapsed_sec": 37.814
+  }
+}

@@ -301,7 +301,9 @@ class Axes:
             return self._next_color()
         if isinstance(color, str):
             return PALETTE.get(color, COLOR_CYCLE[0])
-        return tuple(color)  # type: ignore
+        if isinstance(color, (tuple, list)) and len(color) >= 3:
+            return (int(color[0]), int(color[1]), int(color[2]))
+        return COLOR_CYCLE[0]
 
     def plot(
         self,

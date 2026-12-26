@@ -1,0 +1,6 @@
+name = "QuantumGR"
+version = "0.1.0"
+defaultTargets = ["QuantumGR"]
+
+[[lean_lib]]
+name = "QuantumGR"

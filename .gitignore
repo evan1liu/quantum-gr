@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Lean 4 build artifacts
+lean/.lake/build/
+lean/.lake/packages/
+
+# OS / temp
+.DS_Store
+*.tmp
