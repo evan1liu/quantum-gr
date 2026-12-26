@@ -9,12 +9,13 @@ import QuantumGR.DecoherencePointerBounds
 import QuantumGR.HorizonThermodynamics
 import QuantumGR.HolographicAndADM
 import QuantumGR.CosmologyAndCausalSets
+import QuantumGR.DarkSectorAndModifiedGR
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (314 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3).
+formal verification suite (332 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
