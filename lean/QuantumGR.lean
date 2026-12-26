@@ -3,3 +3,6 @@ import QuantumGR.Ehrenfest
 import QuantumGR.EntropyFirstLaw
 import QuantumGR.WeinbergWitten
 import QuantumGR.JacobsonAndBianchi
+import QuantumGR.DiscreteReggeGaussBonnet
+import QuantumGR.LocalUnitaryBlindness
+import QuantumGR.DecoherencePointerBounds

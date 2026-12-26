@@ -3,12 +3,15 @@ import QuantumGR.Ehrenfest
 import QuantumGR.EntropyFirstLaw
 import QuantumGR.WeinbergWitten
 import QuantumGR.JacobsonAndBianchi
+import QuantumGR.DiscreteReggeGaussBonnet
+import QuantumGR.LocalUnitaryBlindness
+import QuantumGR.DecoherencePointerBounds
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (220 theorems total). Run via:
+formal verification suite (257 theorems total: 220 Wave 1 + 37 Wave 2). Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 `Classical.choice`) or zero axioms.
@@ -253,3 +256,52 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.rot345_zpow_injective
 #print axioms QuantumGR.weinberg_witten_helicity_obstruction
 #print axioms QuantumGR.weinberg_witten_general_so2
+
+-- ============================================================================
+-- 6. QuantumGR.DiscreteReggeGaussBonnet (11 public theorems — Wave 2)
+-- ============================================================================
+#print axioms QuantumGR.ofNat_add
+#print axioms QuantumGR.ofNat_mul
+#print axioms QuantumGR.finSum_const
+#print axioms QuantumGR.sum_vertexAngleSum_eq_sum_triangleAngles
+#print axioms QuantumGR.discrete_gauss_bonnet_triangulation
+#print axioms QuantumGR.triangle_angle_sum_of_pointwise
+#print axioms QuantumGR.torus_regge_deficit_sum_zero
+#print axioms QuantumGR.torus_grid_regge_deficit_sum_zero
+#print axioms QuantumGR.rnc_area_deficit_coeff
+#print axioms QuantumGR.chm_modular_radial_coeff
+#print axioms QuantumGR.jacobson_ddim_prefactor_cancellation
+
+-- ============================================================================
+-- 7. QuantumGR.LocalUnitaryBlindness (13 public theorems — Wave 2)
+-- ============================================================================
+#print axioms QuantumGR.matMul_one
+#print axioms QuantumGR.one_matMul
+#print axioms QuantumGR.matPow_conj_succ
+#print axioms QuantumGR.matTrace_pow_conj_invariant
+#print axioms QuantumGR.shannonEntropy_perm_invariant
+#print axioms QuantumGR.mutual_info_invariant_under_local_unitary
+#print axioms QuantumGR.mutual_info_spectral_perm_invariant
+#print axioms QuantumGR.swap2_involutive
+#print axioms QuantumGR.bitFlipU_transpose
+#print axioms QuantumGR.bitFlipU_unitary
+#print axioms QuantumGR.bitFlip_rho1_eq
+#print axioms QuantumGR.local_unitary_blindness_counterexample
+#print axioms QuantumGR.no_mi_only_einstein_map
+
+-- ============================================================================
+-- 8. QuantumGR.DecoherencePointerBounds (13 public theorems — Wave 2)
+-- ============================================================================
+#print axioms QuantumGR.fpow_zero
+#print axioms QuantumGR.fpow_succ
+#print axioms QuantumGR.fpow_add
+#print axioms QuantumGR.fpow_two_mul
+#print axioms QuantumGR.fpow_nonneg
+#print axioms QuantumGR.fpow_antitone_step
+#print axioms QuantumGR.dephasing_diagonal_invariant
+#print axioms QuantumGR.dephasing_iter_diagonal_invariant
+#print axioms QuantumGR.dephasing_trace_preserving
+#print axioms QuantumGR.dephasing_offdiag_contraction
+#print axioms QuantumGR.dephasing_purity_decay
+#print axioms QuantumGR.semiclassical_superposition_gap
+#print axioms QuantumGR.convex_branch_superposition_gap
