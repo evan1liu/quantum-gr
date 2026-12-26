@@ -16,3 +16,4 @@ import QuantumGR.HolographicQECCAndGrandConvergence
 import QuantumGR.LorentzProtectionAndNonlinearRegge
 import QuantumGR.PageWoottersAndComplexity
 import QuantumGR.AsymptoticSafetyAndWEP
+import QuantumGR.SingularityResolutionAndSwampland

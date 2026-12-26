@@ -16,12 +16,13 @@ import QuantumGR.HolographicQECCAndGrandConvergence
 import QuantumGR.LorentzProtectionAndNonlinearRegge
 import QuantumGR.PageWoottersAndComplexity
 import QuantumGR.AsymptoticSafetyAndWEP
+import QuantumGR.SingularityResolutionAndSwampland
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (480 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10).
+formal verification suite (500 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -579,3 +580,27 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.wepRatioCube_vanishes_macro_height
 #print axioms QuantumGR.cowPhase_pos
 #print axioms QuantumGR.cowPhase_mass_quadratic_violation
+
+-- ============================================================================
+-- 19. QuantumGR.SingularityResolutionAndSwampland (20 public theorems — Wave 11)
+-- ============================================================================
+#print axioms QuantumGR.haywardF_core_regular
+#print axioms QuantumGR.haywardF_classical_limit
+#print axioms QuantumGR.haywardF_zero_mass
+#print axioms QuantumGR.haywardF_sub_schw_exact
+#print axioms QuantumGR.haywardF_gt_schw
+#print axioms QuantumGR.haywardF_le_one
+#print axioms QuantumGR.haywardF_macro_vanishes
+#print axioms QuantumGR.haywardCoreCap_pos
+#print axioms QuantumGR.haywardCoreCap_anti_mono
+#print axioms QuantumGR.haywardCoreCap_double_ell
+#print axioms QuantumGR.quintEoS_slow_roll_lambda
+#print axioms QuantumGR.quintEoS_kination
+#print axioms QuantumGR.quintEoS_ge_neg_one
+#print axioms QuantumGR.quintEoS_le_one
+#print axioms QuantumGR.quintEoS_gt_neg_one_of_kinetic
+#print axioms QuantumGR.quintEoS_accel_iff
+#print axioms QuantumGR.quintEoS_shift_from_lambda
+#print axioms QuantumGR.wgc_extremal_decay_superextremal
+#print axioms QuantumGR.wgc_strict_decay_strictly_superextremal
+#print axioms QuantumGR.wgc_charge_to_mass_ratio_ge_one
