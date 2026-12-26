@@ -10,12 +10,13 @@ import QuantumGR.HorizonThermodynamics
 import QuantumGR.HolographicAndADM
 import QuantumGR.CosmologyAndCausalSets
 import QuantumGR.DarkSectorAndModifiedGR
+import QuantumGR.BMVAndSuperfluidBridge
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (332 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4).
+formal verification suite (352 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4 + 20 Wave 5).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -401,3 +402,27 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.soliton_energy_complete_square
 #print axioms QuantumGR.soliton_global_minimum_and_bound
 #print axioms QuantumGR.soliton_radius_scales_hbar_sq
+
+-- ============================================================================
+-- 13. QuantumGR.BMVAndSuperfluidBridge (20 public theorems — Wave 5)
+-- ============================================================================
+#print axioms QuantumGR.cNormSq_nonneg
+#print axioms QuantumGR.cNormSq_eq_zero_iff
+#print axioms QuantumGR.cMul_comm
+#print axioms QuantumGR.cMul_assoc
+#print axioms QuantumGR.cNormSq_mul
+#print axioms QuantumGR.concurrenceSq_nonneg
+#print axioms QuantumGR.locc_product_state_zero_concurrence
+#print axioms QuantumGR.locc_local_phase_preserves_separability
+#print axioms QuantumGR.bmv_quantum_phase_concurrence_formula
+#print axioms QuantumGR.bmv_nonzero_entanglement_iff
+#print axioms QuantumGR.bmv_concurrence_le_one
+#print axioms QuantumGR.bmv_maximal_bell_at_pi
+#print axioms QuantumGR.oppenheim_reciprocal_bound
+#print axioms QuantumGR.oppenheim_sum_sq_bound
+#print axioms QuantumGR.oppenheim_linear_sum_bound
+#print axioms QuantumGR.oppenheim_experimental_exclusion
+#print axioms QuantumGR.superfluid_galaxy_vs_cluster_monotone
+#print axioms QuantumGR.traceless_rt_exact_conservation
+#print axioms QuantumGR.traceless_rt_phantom_iff
+#print axioms QuantumGR.traceless_rt_positive_excess
