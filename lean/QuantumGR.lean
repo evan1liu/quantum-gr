@@ -9,3 +9,4 @@ import QuantumGR.DecoherencePointerBounds
 import QuantumGR.HorizonThermodynamics
 import QuantumGR.HolographicAndADM
 import QuantumGR.CosmologyAndCausalSets
+import QuantumGR.DarkSectorAndModifiedGR

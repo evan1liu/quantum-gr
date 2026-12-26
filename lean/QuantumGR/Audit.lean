@@ -378,3 +378,25 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.tau_sq_pos_of_minkPrec
 #print axioms QuantumGR.mink_twin_paradox_proper_time_sq
 #print axioms QuantumGR.mink_reverse_triangle_inequality
+
+-- ============================================================================
+-- 12. QuantumGR.DarkSectorAndModifiedGR (18 public theorems — Wave 4)
+-- ============================================================================
+#print axioms QuantumGR.vacuumStress_contract_eq
+#print axioms QuantumGR.unimodular_jacobson_vacuum_blindness
+#print axioms QuantumGR.null_cone_flux_shift_invariant
+#print axioms QuantumGR.ckn_holographic_density_bound
+#print axioms QuantumGR.ckn_holographic_suppression_ratio
+#print axioms QuantumGR.verlinde_btfr_fourth_power_law
+#print axioms QuantumGR.verlinde_solar_anomaly_sq
+#print axioms QuantumGR.N_sur_pos
+#print axioms QuantumGR.padmanabhan_desitter_equipartition
+#print axioms QuantumGR.padmanabhan_matter_deficit
+#print axioms QuantumGR.brans_dicke_gamma_deficit
+#print axioms QuantumGR.brans_dicke_gamma_lt_one
+#print axioms QuantumGR.fR_unscreened_light_bending_deficit
+#print axioms QuantumGR.brans_dicke_converges_to_gr
+#print axioms QuantumGR.vainshtein_screening_bounds
+#print axioms QuantumGR.soliton_energy_complete_square
+#print axioms QuantumGR.soliton_global_minimum_and_bound
+#print axioms QuantumGR.soliton_radius_scales_hbar_sq
