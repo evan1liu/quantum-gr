@@ -14,12 +14,13 @@ import QuantumGR.BMVAndSuperfluidBridge
 import QuantumGR.PageCurveAndQuantumJeans
 import QuantumGR.HolographicQECCAndGrandConvergence
 import QuantumGR.LorentzProtectionAndNonlinearRegge
+import QuantumGR.PageWoottersAndComplexity
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (421 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8).
+formal verification suite (450 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -510,3 +511,36 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.nonlinear_regge_unbounded_near_closure
 #print axioms QuantumGR.nonlinear_regge_weak_field_one_percent
 #print axioms QuantumGR.nonlinear_regge_strong_field_quarter_err
+
+-- ============================================================================
+-- 17. QuantumGR.PageWoottersAndComplexity (29 public theorems — Wave 9)
+-- ============================================================================
+#print axioms QuantumGR.redshiftRatio_pos
+#print axioms QuantumGR.redshiftRatio_self
+#print axioms QuantumGR.redshiftRatio_well_lt_one
+#print axioms QuantumGR.redshiftRatio_high_gt_one
+#print axioms QuantumGR.redshiftRatio_trans
+#print axioms QuantumGR.redshiftRatio_symm_mul
+#print axioms QuantumGR.redshiftRatio_frac_shift
+#print axioms QuantumGR.redshiftRatio_flat_limit
+#print axioms QuantumGR.redshiftRatio_mono_phi_B
+#print axioms QuantumGR.clockEntPhase_pos
+#print axioms QuantumGR.clockEntPhase_zero_newton
+#print axioms QuantumGR.clockEntPhase_zero_time
+#print axioms QuantumGR.clockEntPhase_symm
+#print axioms QuantumGR.clockEntPhase_classical_vanishes
+#print axioms QuantumGR.ofNat_le_ofNat
+#print axioms QuantumGR.krylov_zero_dim
+#print axioms QuantumGR.krylov_nonneg
+#print axioms QuantumGR.krylov_le_max_index
+#print axioms QuantumGR.krylov_basis_eq
+#print axioms QuantumGR.krylov_basis_zero
+#print axioms QuantumGR.krylov_basis_last
+#print axioms QuantumGR.krylov_convex_combination
+#print axioms QuantumGR.krylov_mono_dom
+#print axioms QuantumGR.two_mul_finSum_val
+#print axioms QuantumGR.krylov_uniform_eq_half_Dminus1
+#print axioms QuantumGR.krylov_uniform_nonneg
+#print axioms QuantumGR.krylov_uniform_strict_mono
+#print axioms QuantumGR.krylovSatTime_pos
+#print axioms QuantumGR.classical_wormhole_exceeds_quantum_ceiling
