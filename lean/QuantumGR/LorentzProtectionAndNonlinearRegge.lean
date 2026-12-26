@@ -6,7 +6,7 @@ import QuantumGR.HorizonThermodynamics
 # QuantumGR.LorentzProtectionAndNonlinearRegge
 
 Machine-checked foundations for Wave 8 over any `OrderedField F` (zero `sorry`, zero custom axioms),
-bringing the verified suite to **422/422 zero-sorry theorems**:
+bringing the verified suite to **421/421 zero-sorry theorems**:
 1. Collins-Perez-Sudarsky (2004) 1-Loop UV→IR Lorentz-Violation Fine-Tuning Obstruction:
    if loop percolation transfers `η_loop = α / (4 π)` of bare UV anisotropy `δ_UV` into IR speed
    shift `Δc_IR = η_loop · δ_UV`, then satisfying empirical clock/GRB bound `Δc_IR ≤ ε_exp` forces

@@ -71,7 +71,16 @@ An intensive theoretical, computational, and machine-checked formal verification
 
 ## Reproducing All Results & Formal Proofs
 
-### 1. Machine-Check All 500 Lean 4 Theorems (Zero-Cache Build + Axiom Audit)
+### 1. One-Command Full Verification Harness (`verify_all.sh`)
+```bash
+# Zero-cache Lean 4 build (500/500 theorems) + axiom audit + Python/JSON/PNG integrity check (~20s):
+./verify_all.sh
+
+# Full end-to-end reproduction including re-executing all 24 numerical experiments (~4 min):
+./verify_all.sh --run-all
+```
+
+### 2. Machine-Check All 500 Lean 4 Theorems (Zero-Cache Build + Axiom Audit)
 ```bash
 cd lean
 lake clean && lake build
@@ -79,7 +88,7 @@ lake env lean QuantumGR/Audit.lean
 ```
 Expected result: `Build completed successfully (43 jobs)`, 500 `#print axioms` lines, **0 `sorry`, 0 `native_decide`, 0 custom axioms** (`185` strictly axiom-free, `315` standard core axioms only).
 
-### 2. Re-Run Numerical Experiments (Python 3 + NumPy + SciPy + Pillow)
+### 3. Re-Run Individual Numerical Experiments (Python 3 + NumPy + SciPy + Pillow)
 ```bash
 # Run any individual experiment (each regenerates its plot in plots/ and raw JSON in results/):
 python3 experiments/exp20_grand_synthesis_quantum_to_gr.py
