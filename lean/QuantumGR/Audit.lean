@@ -6,12 +6,16 @@ import QuantumGR.JacobsonAndBianchi
 import QuantumGR.DiscreteReggeGaussBonnet
 import QuantumGR.LocalUnitaryBlindness
 import QuantumGR.DecoherencePointerBounds
+import QuantumGR.HorizonThermodynamics
+import QuantumGR.HolographicAndADM
+import QuantumGR.CosmologyAndCausalSets
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (257 theorems total: 220 Wave 1 + 37 Wave 2). Run via:
+formal verification suite (314 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3).
+Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 `Classical.choice`) or zero axioms.
@@ -305,3 +309,72 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.dephasing_purity_decay
 #print axioms QuantumGR.semiclassical_superposition_gap
 #print axioms QuantumGR.convex_branch_superposition_gap
+
+-- ============================================================================
+-- 9. QuantumGR.HorizonThermodynamics (20 public theorems — Wave 3)
+-- ============================================================================
+#print axioms QuantumGR.one_div_lt_one_div_of_pos
+#print axioms QuantumGR.A_BH_eq_four_pi_rs_sq
+#print axioms QuantumGR.S_BH_eq_area_div_four_G
+#print axioms QuantumGR.T_H_eq_kappa_div_two_pi
+#print axioms QuantumGR.r_s_pos
+#print axioms QuantumGR.A_BH_pos
+#print axioms QuantumGR.S_BH_pos
+#print axioms QuantumGR.kappa_BH_pos
+#print axioms QuantumGR.T_H_pos
+#print axioms QuantumGR.L_H_pos
+#print axioms QuantumGR.T_H_antitone
+#print axioms QuantumGR.first_law_bh_exact_differential
+#print axioms QuantumGR.smarr_relation_schwarzschild
+#print axioms QuantumGR.hawking_area_theorem_merger
+#print axioms QuantumGR.hawking_merger_radiation_cap
+#print axioms QuantumGR.hawking_equal_mass_merger_cap
+#print axioms QuantumGR.hawking_equal_mass_efficiency_lt_three_tenths
+#print axioms QuantumGR.hawking_classical_gr_temp_vanishes
+#print axioms QuantumGR.hawking_classical_gr_flux_vanishes
+#print axioms QuantumGR.hawking_classical_gr_joint_limit
+
+-- ============================================================================
+-- 10. QuantumGR.HolographicAndADM (18 public theorems — Wave 3)
+-- ============================================================================
+#print axioms QuantumGR.fpow_pos
+#print axioms QuantumGR.finSum_pos_of_pos
+#print axioms QuantumGR.M_ADM_pos
+#print axioms QuantumGR.M_bare_sub_M_ADM_eq
+#print axioms QuantumGR.adm_lichnerowicz_binding_energy_negative
+#print axioms QuantumGR.adm_lichnerowicz_binding_quantitative_bound
+#print axioms QuantumGR.s_BH_BTZ_pos
+#print axioms QuantumGR.T00_CFT_pos
+#print axioms QuantumGR.btz_cardy_smarr_identity
+#print axioms QuantumGR.btz_entanglement_first_law_coeff
+#print axioms QuantumGR.btz_cardy_formula_sq
+#print axioms QuantumGR.holographic_btz_first_law_identity
+#print axioms QuantumGR.disp_deficit_eq
+#print axioms QuantumGR.lattice_disp_deficit_100
+#print axioms QuantumGR.lattice_disp_deficit_110
+#print axioms QuantumGR.lattice_disp_deficit_111
+#print axioms QuantumGR.lattice_graviton_ir_dispersion_bound
+#print axioms QuantumGR.lattice_disp_deficit_global_bounds
+
+-- ============================================================================
+-- 11. QuantumGR.CosmologyAndCausalSets (19 public theorems — Wave 3)
+-- ============================================================================
+#print axioms QuantumGR.friedmann_hubble_dot_eq
+#print axioms QuantumGR.friedmann_continuity_implies_raychaudhuri
+#print axioms QuantumGR.de_sitter_constant_hubble
+#print axioms QuantumGR.sec_implies_deceleration
+#print axioms QuantumGR.cosmological_constant_acceleration
+#print axioms QuantumGR.lqc_bounce_hubble_zero
+#print axioms QuantumGR.lqc_density_upper_bound
+#print axioms QuantumGR.causal_asym
+#print axioms QuantumGR.causal_ne_of_prec
+#print axioms QuantumGR.alexandrov_monotone
+#print axioms QuantumGR.alexandrov_endpoints_excluded
+#print axioms QuantumGR.alexandrov_empty_of_not_prec
+#print axioms QuantumGR.minkPrec_irrefl
+#print axioms QuantumGR.minkPrec_trans
+#print axioms QuantumGR.tau_sq_eq_null_product
+#print axioms QuantumGR.minkPrec_iff_lightcone
+#print axioms QuantumGR.tau_sq_pos_of_minkPrec
+#print axioms QuantumGR.mink_twin_paradox_proper_time_sq
+#print axioms QuantumGR.mink_reverse_triangle_inequality
