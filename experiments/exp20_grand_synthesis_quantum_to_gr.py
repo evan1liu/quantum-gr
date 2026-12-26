@@ -88,9 +88,10 @@ def run_synthesis() -> Dict[str, Any]:
         {"wave": 5, "cum_thms": 352, "added": 20, "label": "W5 BMVAndSuperfluidBridge"},
         {"wave": 6, "cum_thms": 371, "added": 19, "label": "W6 PageCurveAndQuantumJeans"},
         {"wave": 7, "cum_thms": 402, "added": 31, "label": "W7 HolographicQECCAndGrandConvergence"},
+        {"wave": 8, "cum_thms": 421, "added": 19, "label": "W8 LorentzProtectionAndNonlinearRegge"},
     ]
     lean_axioms = {
-        "total_theorems": 402, "zero_axioms": 169, "standard_core_only": 233,
+        "total_theorems": 421, "zero_axioms": 171, "standard_core_only": 250,
         "sorry_count": 0, "native_decide_count": 0, "custom_axioms": 0,
     }
     return {
@@ -109,7 +110,7 @@ def run_synthesis() -> Dict[str, Any]:
 def make_plot(d: Dict[str, Any]) -> None:
     fig = Figure(2, 2, width=1640, height=1180,
                  suptitle="Exp 20: Grand Multi-Scale Synthesis — Quantum-to-GR Convergence & Beyond-GR Frontiers",
-                 subtitle="Live Quantitative Audit Across All 19 Numerical Experiments + 402 Zero-Sorry Machine-Checked Lean 4 Theorems")
+                 subtitle="Live Quantitative Audit Across All 21 Numerical Experiments + 421 Zero-Sorry Machine-Checked Lean 4 Theorems")
     # Panel (a): Measured vs Analytical Theory Scaling Exponents Across All 19 Experiments
     exps = d["exponents"]
     th = np.array([r["theory"] for r in exps])
@@ -147,13 +148,13 @@ def make_plot(d: Dict[str, Any]) -> None:
     # Panel (d): Lean 4 Formal Verification Growth Across 7 Waves (402 Zero-Sorry Theorems)
     ws = np.array([w["wave"] for w in d["lean_waves"]], dtype=np.float64)
     cums = np.array([w["cum_thms"] for w in d["lean_waves"]], dtype=np.float64)
-    ax3 = Axes("(d) Machine-Checked Lean 4 Proof Suite Growth (Waves 1–7)", "Formal Verification Wave (15 Lean Modules Total)",
-               "Cumulative Zero-Sorry Verified Theorems", xlim=(0.7, 7.3), ylim=(0.0, 445.0))
+    ax3 = Axes("(d) Machine-Checked Lean 4 Proof Suite Growth (Waves 1–8)", "Formal Verification Wave (16 Lean Modules Total)",
+               "Cumulative Zero-Sorry Verified Theorems", xlim=(0.7, 8.3), ylim=(0.0, 465.0))
     ax3.legend_loc = "lower right"
     ax3.axhline(400.0, color="gold", dashed=True, label="400-Theorem Formal Verification Milestone")
-    ax3.plot(ws, cums, color="emerald", marker="o", marker_size=8.5, width=4, label="Total Verified Theorems (402 / 402)")
+    ax3.plot(ws, cums, color="emerald", marker="o", marker_size=8.5, width=4, label="Total Verified Theorems (421 / 421)")
     la = d["lean_axioms"]
-    ax3.note(0.03, 0.94, f"402 / 402 theorems machine-checked (Lean 4.37.1)\n• {la['zero_axioms']} strictly axiom-free\n• {la['standard_core_only']} standard core axioms only\n• 0 sorry | 0 native_decide | 0 custom axioms!", color="white", align="left")
+    ax3.note(0.03, 0.94, f"421 / 421 theorems machine-checked (Lean 4.37.1)\n• {la['zero_axioms']} strictly axiom-free\n• {la['standard_core_only']} standard core axioms only\n• 0 sorry | 0 native_decide | 0 custom axioms!", color="white", align="left")
 
     fig.axes = [[ax0, ax1], [ax2, ax3]]
     fig.save(PLOT_PATH)
