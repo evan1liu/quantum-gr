@@ -11,12 +11,13 @@ import QuantumGR.HolographicAndADM
 import QuantumGR.CosmologyAndCausalSets
 import QuantumGR.DarkSectorAndModifiedGR
 import QuantumGR.BMVAndSuperfluidBridge
+import QuantumGR.PageCurveAndQuantumJeans
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (352 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4 + 20 Wave 5).
+formal verification suite (371 theorems total: 220 Wave 1 + 37 Wave 2 + 57 Wave 3 + 18 Wave 4 + 20 Wave 5 + 19 Wave 6).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -426,3 +427,26 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.traceless_rt_exact_conservation
 #print axioms QuantumGR.traceless_rt_phantom_iff
 #print axioms QuantumGR.traceless_rt_positive_excess
+
+-- ============================================================================
+-- 14. QuantumGR.PageCurveAndQuantumJeans (19 public theorems — Wave 6)
+-- ============================================================================
+#print axioms QuantumGR.qes_nonneg
+#print axioms QuantumGR.qes_zero_start
+#print axioms QuantumGR.qes_zero_end_unitary
+#print axioms QuantumGR.qes_symmetry
+#print axioms QuantumGR.qes_le_hawking
+#print axioms QuantumGR.qes_le_half_N
+#print axioms QuantumGR.qes_peak_at_half
+#print axioms QuantumGR.hawking_post_page_breakdown
+#print axioms QuantumGR.echoDelay_pos
+#print axioms QuantumGR.echoDelay_strict_mono
+#print axioms QuantumGR.echoDelay_diff_eq
+#print axioms QuantumGR.echoDelay_classical_gr_limit
+#print axioms QuantumGR.jeans_growth_iff
+#print axioms QuantumGR.cdm_limit_always_grows
+#print axioms QuantumGR.fR_lensing_sigma_invariant
+#print axioms QuantumGR.fR_gr_recovery_ir
+#print axioms QuantumGR.fR_lensing_over_dyn_eq_inv_mu
+#print axioms QuantumGR.fR_mu_bounds
+#print axioms QuantumGR.fR_eta_bounds
