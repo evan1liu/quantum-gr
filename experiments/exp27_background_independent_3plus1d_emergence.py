@@ -12,10 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLOT_PATH = os.path.join(ROOT, "plots", "exp27_background_independent_3plus1d_emergence.png")
 DATA_PATH = os.path.join(ROOT, "results", "exp27_data.json")
 rlist = lambda a, d=6: [round(float(v), d) for v in a]
-
-def load_exp(n: int) -> Dict[str, Any]:
-    with open(os.path.join(ROOT, "results", f"exp{n}_data.json"), "r", encoding="utf-8") as fh:
-        return json.load(fh)
+load_exp = lambda n: json.load(open(os.path.join(ROOT, "results", f"exp{n}_data.json"), "r", encoding="utf-8"))
 
 def herm_traceless(x: np.ndarray) -> np.ndarray:
     n_mat = x.shape[-1]
@@ -48,7 +45,6 @@ def project_sphere(a_mat: np.ndarray, target_norm2: float) -> np.ndarray:
 
 def sample_ikkt(rng: np.random.Generator, da2: np.ndarray, alpha: np.ndarray,
                 bt: float, bs: float, mu: float, steps: int, dt: float, l2: float = 4.0) -> Dict[str, Any]:
-    """Equilibrate N=16, d=6 traceless Hermitian matrices under overdamped Langevin + spherical projection."""
     n_mat, d_sp, n_blk = len(alpha), 6, 4
     sep = np.abs(np.arange(n_mat)[:, None] - np.arange(n_mat)[None, :])
     a_mat = project_sphere(rand_herm(rng, (d_sp, n_mat, n_mat)), n_mat * l2)
@@ -81,58 +77,48 @@ def run_part_a() -> Dict[str, Any]:
     da2 = (alpha[:, None] - alpha[None, :]) ** 2
     a_chk = project_sphere(rand_herm(rng, (d_sp, n_mat, n_mat)), n_mat * l2)
     h_chk = project_sphere(rand_herm(rng, (d_sp, n_mat, n_mat)), 1.0)
-    eps = 1e-6
-    fd = (ikkt_action(a_chk + eps * h_chk, da2, bt, bs, 36.0) - ikkt_action(a_chk - eps * h_chk, da2, bt, bs, 36.0)) / (2.0 * eps)
+    fd = (ikkt_action(a_chk + 1e-6 * h_chk, da2, bt, bs, 36.0) - ikkt_action(a_chk - 1e-6 * h_chk, da2, bt, bs, 36.0)) / 2e-6
     an = float(np.real(np.sum(np.conj(ikkt_grad(a_chk, da2, bt, bs, 36.0)) * h_chk)))
-    bosonic = sample_ikkt(rng, da2, alpha, bt=bt, bs=bs, mu=0.0, steps=2600, dt=1.5e-3, l2=l2)
-    myers_3d = sample_ikkt(rng, da2, alpha, bt=bt, bs=bs, mu=36.0, steps=2600, dt=6.0e-4, l2=l2)
     return {
         "N": n_mat, "d_spatial": d_sp, "L2": l2, "alpha_time": rlist(alpha, 5),
         "grad_fd_rel_err": abs(fd - an) / max(abs(fd), 1e-30),
-        "bosonic_mu0": bosonic, "myers_3plus1d": myers_3d,
-        "epistemic_note": (
-            "Pure bosonic IKKT (mu_cs=0) collapses to 1+1D; 3D Myers Chern-Simons stabilizes isotropic 3+1D "
-            "(lambda_1~lambda_2~lambda_3 >> extra), while exact SO(9)->SO(3) in full 10D IKKT requires the "
-            "supersymmetric Majorana-Weyl fermionic Pfaffian (open complex-phase sign problem at large N)."
-        ),
+        "bosonic_mu0": sample_ikkt(rng, da2, alpha, bt, bs, 0.0, 2600, 1.5e-3, l2),
+        "myers_3plus1d": sample_ikkt(rng, da2, alpha, bt, bs, 36.0, 2600, 6.0e-4, l2),
+        "epistemic_note": ("Pure bosonic IKKT (mu_cs=0) collapses to 1+1D; 3D Myers Chern-Simons stabilizes isotropic 3+1D, "
+                           "while exact SO(9)->SO(3) in full 10D IKKT requires the SUSY Majorana-Weyl Pfaffian (open sign problem)."),
     }
 
 def run_part_b() -> Dict[str, Any]:
     """Part B: QCA GRB 090510 dispersion, Lloyd/Holometer info budget, and Unified Exp 1-27 Falsifiability Scorecard."""
     c_m, hbar, g_n, gev, mpc = 2.99792458e8, 1.054571817e-34, 6.67430e-11, 1.602176634e-10, 3.085677581491367e22
-    l_p = math.sqrt(hbar * g_n / (c_m ** 3))
-    m_p_gev = math.sqrt(hbar * c_m / g_n) * (c_m ** 2) / gev
+    l_p, m_p_gev = math.sqrt(hbar * g_n / (c_m ** 3)), math.sqrt(hbar * c_m / g_n) * (c_m ** 2) / gev
     h0, om_m, om_l, z_grb, e_grb, dt_bound = 67.4e3 / mpc, 0.315, 0.685, 0.903, 31.0, 0.859
     i_1 = quad(lambda zp: (1.0 + zp) / math.sqrt(om_m * (1.0 + zp) ** 3 + om_l), 0.0, z_grb, epsrel=1e-12)[0]
     i_2 = quad(lambda zp: ((1.0 + zp) ** 2) / math.sqrt(om_m * (1.0 + zp) ** 3 + om_l), 0.0, z_grb, epsrel=1e-12)[0]
     e_grid = np.geomspace(0.1, 100.0, 80)
-    dt_n1_grid, dt_n2_grid = (1.0 / h0) * (e_grid / m_p_gev) * i_1, (1.5 / h0) * ((e_grid / m_p_gev) ** 2) * i_2
-    dt_n1_grb, dt_n2_grb = (1.0 / h0) * (e_grb / m_p_gev) * i_1, (1.5 / h0) * ((e_grb / m_p_gev) ** 2) * i_2
-
+    dt_n1_g, dt_n2_g = (1.0 / h0) * (e_grid / m_p_gev) * i_1, (1.5 / h0) * ((e_grid / m_p_gev) ** 2) * i_2
+    dt_n1, dt_n2 = (1.0 / h0) * (e_grb / m_p_gev) * i_1, (1.5 / h0) * ((e_grb / m_p_gev) ** 2) * i_2
     l_h = c_m / h0
-    i_h_bits = math.pi * ((l_h / l_p) ** 2)
-    i_dot_max = (c_m ** 4) * l_h / (math.pi * g_n * hbar)
+    i_h_bits, i_dot_max = math.pi * ((l_h / l_p) ** 2), (c_m ** 4) * l_h / (math.pi * g_n * hbar)
     h_hogan, h_holo, h_quad = math.sqrt(l_p / 40.0), 1e-21, l_p / 40.0
-
-    e12, e13, e15, e16 = load_exp(12), load_exp(13), load_exp(15), load_exp(16)
-    e21, e23, e24 = load_exp(21), load_exp(23), load_exp(24)
+    e12, e13, e15, e16, e21, e23, e24 = [load_exp(k) for k in (12, 13, 15, 16, 21, 23, 24)]
     scorecard: List[Dict[str, Any]] = [
         {"name": "CPS Lattice LIV (Exp 21)", "dex": float(e21["part_a_cps"]["fine_tuning_orders"]), "status": "FALSIFIED"},
         {"name": "Naive Verlinde Saturn (Exp 12/14)", "dex": float(e12["part_a"]["solar_system_audit"]["saturn"]["verlinde_violation_dex"]), "status": "FALSIFIED"},
         {"name": "Maggiore RR LLR (Exp 13)", "dex": math.log10(float(e13["part_b"]["rr_llr_violation_factor"])), "status": "FALSIFIED"},
-        {"name": "Linear n=1 CA GRB 090510 (Exp 27)", "dex": math.log10(dt_n1_grb / dt_bound), "status": "FALSIFIED"},
+        {"name": "Linear n=1 CA GRB 090510 (Exp 27)", "dex": math.log10(dt_n1 / dt_bound), "status": "FALSIFIED"},
         {"name": "GRANIT Neutron WEP (Exp 23)", "dex": math.log10(float(e23["part_b_wep"]["e1_neutron_pev"]) / 1.407), "status": "MEASURED"},
         {"name": "DESI/Euclid Swampland vs RT (Exp 16/24)", "dex": 0.0, "status": "ACTIVE TEST",
          "note": f"w0(lam=0.8)={e24['part_b_swampland']['runs']['0.8']['w0']:.3f} vs RT w0={e16['part_b']['rt_w0']:.3f}"},
         {"name": "BMV Cryo Entanglement (Exp 15)", "dex": math.log10(float(e15["part_a"]["peak_concurrence_cryo"])), "status": "NEXT-GEN LAB"},
-        {"name": "Quadratic n=2 QCA GRB (Exp 27)", "dex": math.log10(dt_n2_grb / dt_bound), "status": "PASSES UV"},
+        {"name": "Quadratic n=2 QCA GRB (Exp 27)", "dex": math.log10(dt_n2 / dt_bound), "status": "PASSES UV"},
     ]
     return {
         "grb_090510": {
             "z": z_grb, "E_GeV": e_grb, "dt_bound_s": dt_bound, "M_P_GeV": m_p_gev, "I1": i_1, "I2": i_2,
-            "dt_n1_s": dt_n1_grb, "dt_n2_s": dt_n2_grb, "E_QG1_bound_over_MP": dt_n1_grb / dt_bound,
-            "n1_falsified": dt_n1_grb > dt_bound, "n2_passes": dt_n2_grb < dt_bound, "E_grid_GeV": rlist(e_grid, 4),
-            "dt_n1_grid_s": [float(v) for v in dt_n1_grid], "dt_n2_grid_s": [float(v) for v in dt_n2_grid],
+            "dt_n1_s": dt_n1, "dt_n2_s": dt_n2, "E_QG1_bound_over_MP": dt_n1 / dt_bound,
+            "n1_falsified": dt_n1 > dt_bound, "n2_passes": dt_n2 < dt_bound, "E_grid_GeV": rlist(e_grid, 4),
+            "dt_n1_grid_s": [float(v) for v in dt_n1_g], "dt_n2_grid_s": [float(v) for v in dt_n2_g],
         },
         "cosmic_info_holometer": {
             "L_H_m": l_h, "l_P_m": l_p, "I_H_bits": i_h_bits, "log10_I_H": math.log10(i_h_bits),
@@ -189,13 +175,8 @@ def make_plot(pa: Dict[str, Any], pb: Dict[str, Any]) -> None:
         if abs(v) >= 0.12:
             ax3.fill_between([min(0.0, v), max(0.0, v)], [y - 0.30, y - 0.30], [y + 0.30, y + 0.30], color=col, alpha=220)
         ax3.scatter([v], [y], color=col, marker="D" if abs(v) < 0.12 else "o", marker_size=7.0)
-        y_frac = (y - 0.2) / (11.2 - 0.2) + 0.015
-        if v > 0.05:
-            ax3.note(0.47, y_frac, f"{row['name']}  ({vd:+.2f})", color=col, align="right", bg=False)
-        else:
-            ax3.note(0.51, y_frac, f"{row['name']}  ({vd:+.2f})", color=col, align="left", bg=False)
-    for col, lbl in [("coral", "FALSIFIED (> 0 dex)"), ("gold", "MEASURED / ACTIVE TEST (~0)"),
-                     ("cyan", "NEXT-GEN LAB (BMV)"), ("emerald", "PASSES / DEEP UV")]:
+        ax3.note(0.47 if v > 0.05 else 0.51, (y - 0.2) / 11.0 + 0.015, f"{row['name']}  ({vd:+.2f})", color=col, align="right" if v > 0.05 else "left", bg=False)
+    for col, lbl in [("coral", "FALSIFIED (> 0 dex)"), ("gold", "MEASURED / ACTIVE TEST (~0)"), ("cyan", "NEXT-GEN LAB (BMV)"), ("emerald", "PASSES / DEEP UV")]:
         ax3.plot([], [], color=col, width=8, label=lbl)
     fig.axes = [[ax0, ax1], [ax2, ax3]]
     fig.save(PLOT_PATH)
@@ -212,10 +193,8 @@ def main() -> None:
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as fh:
         json.dump({"experiment": "exp27_background_independent_3plus1d_emergence", "part_a_ikkt": pa, "part_b_predictions": pb}, fh, separators=(",", ":"))
-    print(f"Exp 27 done in {time.perf_counter()-t0:.2f}s | grad_err={pa['grad_fd_rel_err']:.2e}")
-    print(f"Bosonic (mu=0): eigs={bos['eigenvalues']} | 1D={bos['ratio_1_over_2']:.2f}x | P0/P8={bos['locality_p0_over_p8']:.1f}x")
-    print(f"Myers  (mu=36): eigs={my['eigenvalues']} | 3D/ex={my['ratio_3d_over_extra']:.1f}x | iso={my['isotropy_3d_spread']:.3f} | P0/P8={my['locality_p0_over_p8']:.1f}x")
-    print(f"GRB 090510: dt_n1={grb['dt_n1_s']:.3f}s (E_QG1>{grb['E_QG1_bound_over_MP']:.2f}M_P) | dt_n2={grb['dt_n2_s']:.2e}s | I_H=10^{info['log10_I_H']:.2f} | Hogan={info['hogan_over_bound']:.0f}x")
+    print(f"Exp 27 done in {time.perf_counter()-t0:.2f}s | grad_err={pa['grad_fd_rel_err']:.2e} | Bosonic 1D={bos['ratio_1_over_2']:.2f}x P0/P8={bos['locality_p0_over_p8']:.1f}x")
+    print(f"Myers 3D/ex={my['ratio_3d_over_extra']:.1f}x iso={my['isotropy_3d_spread']:.3f} P0/P8={my['locality_p0_over_p8']:.1f}x | GRB dt1={grb['dt_n1_s']:.3f}s dt2={grb['dt_n2_s']:.2e}s")
 
 if __name__ == "__main__":
     main()

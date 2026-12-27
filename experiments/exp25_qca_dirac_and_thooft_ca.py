@@ -28,8 +28,6 @@ def run_part_a() -> Dict[str, Any]:
     h_mat = vecs @ np.diag(-np.angle(eigs)) @ np.linalg.inv(vecs)
     herm_err, embed_err = float(np.linalg.norm(h_mat - h_mat.conj().T)), float(np.linalg.norm(expm(-1j * h_mat) - p_mat))
     assert ortho_err == 0.0 and herm_err < 1e-13 and embed_err < 1e-13
-
-    # Exhaustive 2^4 = 16 deterministic LHV ceiling vs 2-qubit QCA (H x I then CNOT on |00> -> |Phi+>)
     s_lhv_max = float(max(abs(a0 * b0 + a0 * b1 + a1 * b0 - a1 * b1)
                           for a0, a1, b0, b1 in itertools.product((-1.0, 1.0), repeat=4)))
     had = np.array([[1.0, 1.0], [1.0, -1.0]], dtype=complex) / math.sqrt(2.0)
@@ -41,14 +39,11 @@ def run_part_a() -> Dict[str, Any]:
     s_qca = abs(corr(0.0, 0.25 * math.pi) + corr(0.0, -0.25 * math.pi)
                 + corr(0.5 * math.pi, 0.25 * math.pi) - corr(0.5 * math.pi, -0.25 * math.pi))
     s_tsirelson = 2.0 * math.sqrt(2.0)
-    assert abs(s_lhv_max - 2.0) < 1e-15 and abs(s_qca - s_tsirelson) < 1e-14
-
-    # Superdeterministic CA ensemble mixing lam0=(+1,+1,+1,+1) & lam1=(+1,-1,+1,+1) with bias delta_SD in [0, 0.5]
     deltas = np.linspace(0.0, 0.5, 51)
     s_sd = np.array([abs(((0.5 + d) + (0.5 - d)) + ((0.5 + d) + (0.5 - d))
                          + ((0.5 + d) - (0.5 - d)) - ((0.5 - d) - (0.5 + d))) for d in deltas])
     sd_err = float(np.max(np.abs(s_sd - (2.0 + 4.0 * deltas))))
-    assert sd_err < 1e-14
+    assert abs(s_lhv_max - 2.0) < 1e-15 and abs(s_qca - s_tsirelson) < 1e-14 and sd_err < 1e-14
     return {
         "n_states": 16, "ortho_err": ortho_err, "herm_err": herm_err, "embed_err": embed_err,
         "s_lhv_max": s_lhv_max, "s_qca": s_qca, "s_tsirelson": s_tsirelson,
@@ -81,7 +76,6 @@ def run_part_b() -> Dict[str, Any]:
         env = np.exp(-0.5 * (xs / sigma) ** 2) * np.exp(1j * k0 * xs)
         psi0 = np.vstack([env, 0.6j * env])
         psi0 /= np.linalg.norm(psi0)
-        # Exact spectral continuum Dirac solution for H_Dirac(k) = -k sigma_z + m sigma_x
         ks = 2.0 * math.pi * np.fft.fftfreq(nx, d=a)
         om, ph = np.sqrt(ks * ks + mass * mass), np.fft.fft(psi0, axis=1)
         ct, fac = np.cos(om * t_phys), np.where(om > 1e-15, np.sin(om * t_phys) / om, t_phys)
@@ -97,10 +91,8 @@ def run_part_b() -> Dict[str, Any]:
         uerrs.append(uerr)
     slope = log_slope(A_VALS, l2_errs)
     assert 1.95 <= slope <= 2.15
-    return {
-        "t_lc": t_lc, "p_outside": p_outside, "uerr_lc": uerr_lc, "a_vals": A_VALS,
-        "l2_errs": l2_errs, "dens_errs": dens_errs, "max_uerr": max(uerrs), "conv_slope": slope,
-    }
+    return {"t_lc": t_lc, "p_outside": p_outside, "uerr_lc": uerr_lc, "a_vals": A_VALS,
+            "l2_errs": l2_errs, "dens_errs": dens_errs, "max_uerr": max(uerrs), "conv_slope": slope}
 
 def run_part_c() -> Dict[str, Any]:
     """Curved clock-throttled QCA U2 = S C(-th(x)) S C(th(x)) -> GR geodesic & Shapiro time delay."""
@@ -111,7 +103,6 @@ def run_part_c() -> Dict[str, Any]:
     x_flat = x0_init + t_grid
     shapiro_exact, _ = quad(lambda x: 1.0 / float(c_eff(x)) - 1.0, x0_init, float(x_gr[-1]), epsabs=1e-13, epsrel=1e-13)
     assert abs((float(x_flat[-1]) - float(x_gr[-1])) - shapiro_exact) < 1e-10
-
     rms_errs, shapiro_errs, shapiro_qcas, uerrs = [], [], [], []
     heatmap_arr: np.ndarray | None = None
     qca_traj_fine: List[float] = []
@@ -120,7 +111,6 @@ def run_part_c() -> Dict[str, Any]:
         th = np.arccos(c_eff(xs))
         c_th, s_th = np.cos(th), np.sin(th)
         env = np.exp(-0.5 * ((xs - x0_init) / sig) ** 2) * np.exp(1j * k0 * xs)
-        # Positive-velocity local eigenstate |u_+(x)> = [sin(theta/2), cos(theta/2)]^T
         p_l, p_r = np.sin(0.5 * th) * env, np.cos(0.5 * th) * env
         norm0 = math.sqrt(float(np.sum(spinor_prob(p_l, p_r))))
         p_l, p_r = p_l / norm0, p_r / norm0
@@ -142,13 +132,11 @@ def run_part_c() -> Dict[str, Any]:
         if a == A_VALS[-1]: heatmap_arr, qca_traj_fine = np.column_stack(snaps), rlist(xm_arr, 4)
     rms_slope, lag_slope = log_slope(A_VALS, rms_errs), log_slope(A_VALS, shapiro_errs)
     assert rms_slope > 1.8 and lag_slope > 1.8
-    return {
-        "a_grav": a_grav, "w_grav": w_grav, "t_phys": t_phys, "shapiro_exact": shapiro_exact,
-        "a_vals": A_VALS, "rms_errs": rms_errs, "shapiro_qcas": rlist(shapiro_qcas, 5),
-        "shapiro_errs": shapiro_errs, "rms_slope": rms_slope, "lag_slope": lag_slope,
-        "max_uerr": max(uerrs), "t_grid": rlist(t_grid, 2), "x_gr": rlist(x_gr, 4),
-        "x_flat": rlist(x_flat, 4), "x_qca_fine": qca_traj_fine, "heatmap": heatmap_arr,
-    }
+    return {"a_grav": a_grav, "w_grav": w_grav, "t_phys": t_phys, "shapiro_exact": shapiro_exact,
+            "a_vals": A_VALS, "rms_errs": rms_errs, "shapiro_qcas": rlist(shapiro_qcas, 5),
+            "shapiro_errs": shapiro_errs, "rms_slope": rms_slope, "lag_slope": lag_slope,
+            "max_uerr": max(uerrs), "t_grid": rlist(t_grid, 2), "x_gr": rlist(x_gr, 4),
+            "x_flat": rlist(x_flat, 4), "x_qca_fine": qca_traj_fine, "heatmap": heatmap_arr}
 
 def make_plot(pa: Dict[str, Any], pb: Dict[str, Any], pc: Dict[str, Any]) -> None:
     fig = Figure(2, 2, width=1640, height=1160,
@@ -189,8 +177,7 @@ def make_plot(pa: Dict[str, Any], pb: Dict[str, Any], pc: Dict[str, Any]) -> Non
     ax3.plot(a_arr, pc["shapiro_errs"], color="coral", width=4, marker="D", marker_size=8.0, label=f"Shapiro Delay Err (slope = {pc['lag_slope']:.2f})")
     ax3.plot(a_arr, pc["rms_errs"][-1] * (a_arr / a_arr[-1]) ** 2 * 0.52, color="amber", dashed=True, width=3, label="Reference O(a²) Scaling")
     ax3.legend_loc = "upper left"
-    rel_lag = 100.0 * pc["shapiro_errs"][-1] / pc["shapiro_exact"]
-    ax3.note(0.96, 0.19, f"At a = 0.0625:\nRMS(<x> − x_GR) = {pc['rms_errs'][-1]:.4f}\nShapiro Rel Err = {rel_lag:.2f}%", color="emerald", align="right")
+    ax3.note(0.96, 0.19, f"At a = 0.0625:\nRMS(<x> − x_GR) = {pc['rms_errs'][-1]:.4f}\nShapiro Rel Err = {100.0 * pc['shapiro_errs'][-1] / pc['shapiro_exact']:.2f}%", color="emerald", align="right")
     fig.axes = [[ax0, ax1], [ax2, ax3]]
     fig.save(PLOT_PATH)
 
