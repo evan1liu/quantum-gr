@@ -17,12 +17,13 @@ import QuantumGR.LorentzProtectionAndNonlinearRegge
 import QuantumGR.PageWoottersAndComplexity
 import QuantumGR.AsymptoticSafetyAndWEP
 import QuantumGR.SingularityResolutionAndSwampland
+import QuantumGR.ComputationalSpacetime
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (500 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11).
+formal verification suite (530 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11 + 30 W12).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -604,3 +605,37 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.wgc_extremal_decay_superextremal
 #print axioms QuantumGR.wgc_strict_decay_strictly_superextremal
 #print axioms QuantumGR.wgc_charge_to_mass_ratio_ge_one
+
+-- ============================================================================
+-- 20. QuantumGR.ComputationalSpacetime (30 public theorems — Wave 12)
+-- ============================================================================
+#print axioms QuantumGR.permOp_inner_preserve
+#print axioms QuantumGR.permOp_norm_preserve
+#print axioms QuantumGR.permOp_comp
+#print axioms QuantumGR.chsh_lhv_factor
+#print axioms QuantumGR.chsh_lhv_upper_bound
+#print axioms QuantumGR.chsh_lhv_lower_bound
+#print axioms QuantumGR.chsh_lhv_sq_le_four
+#print axioms QuantumGR.sdChsh_exceeds_classical
+#print axioms QuantumGR.qcaStep_zero_outside
+#print axioms QuantumGR.qcaIter_light_cone
+#print axioms QuantumGR.qcaIter_point_light_cone
+#print axioms QuantumGR.qcaStep_linear_zero
+#print axioms QuantumGR.clockGravity_speed_bounds
+#print axioms QuantumGR.clockGravity_dilation_gt_one
+#print axioms QuantumGR.clockGravity_shapiro_excess_exact
+#print axioms QuantumGR.clockGravity_shapiro_gt_newton
+#print axioms QuantumGR.star_trans
+#print axioms QuantumGR.diamond_strip
+#print axioms QuantumGR.diamond_implies_confluent
+#print axioms QuantumGR.normal_form_star_eq
+#print axioms QuantumGR.confluent_unique_normal_form
+#print axioms QuantumGR.confluent_implies_church_rosser
+#print axioms QuantumGR.positive_multiway_no_cancellation
+#print axioms QuantumGR.horizonBits_pos
+#print axioms QuantumGR.horizonBits_double_horizon
+#print axioms QuantumGR.compDE_pos
+#print axioms QuantumGR.compDE_strict_anti_mono_horizon
+#print axioms QuantumGR.compDE_mul_horizonBits_invariant
+#print axioms QuantumGR.qca_quad_lt_linear_dispersion
+#print axioms QuantumGR.hogan_gt_quadratic_strain
