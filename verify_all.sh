@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Reproducibility & Verification Harness for Quantum-to-GR Research Repository
 # Usage:
-#   ./verify_all.sh           # Zero-cache Lean 4 build (500/500 theorems) + Python/JSON/PNG integrity audit
-#   ./verify_all.sh --run-all # Also re-executes all 24 numerical experiments from scratch
+#   ./verify_all.sh           # Zero-cache Lean 4 build (530/530 theorems) + Python/JSON/PNG integrity audit
+#   ./verify_all.sh --run-all # Also re-executes all 27 numerical experiments from scratch
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-echo "=== [1/4] Zero-cache Lean 4 Build & Exhaustive 500-Theorem Axiom Audit ==="
+echo "=== [1/4] Zero-cache Lean 4 Build & Exhaustive 530-Theorem Axiom Audit ==="
 (
   cd lean
   LAKE="${LAKE:-/root/.elan/bin/lake}"
@@ -32,7 +32,7 @@ for l in lines:
 print(f"TOTAL_THEOREMS={total}")
 for k, v in sorted(counts.items()):
     print(f"  {k}: {v}")
-assert total == 500, f"Expected 500 theorems, got {total}"
+assert total == 530, f"Expected 530 theorems, got {total}"
 assert not bad, f"Unexpected audit errors: {bad[:10]}"
 print("ZERO_CACHE_AXIOM_AUDIT_CLEAN")
 '
@@ -44,16 +44,16 @@ echo "=== [2/4] Forbidden Token Hygiene Check (Lean & Python) ==="
 echo "HYGIENE_CLEAN"
 
 if [[ "${1:-}" == "--run-all" ]]; then
-  echo "=== [3/4] Re-Executing All 24 Deterministic Numerical Experiments ==="
+  echo "=== [3/4] Re-Executing All 27 Deterministic Numerical Experiments ==="
   for script in $(ls experiments/exp*.py | sort -V); do
     echo "--> Running $script"
     python3 "$script"
   done
 else
-  echo "=== [3/4] Skipping full 24-script re-execution (pass --run-all to re-run all) ==="
+  echo "=== [3/4] Skipping full 27-script re-execution (pass --run-all to re-run all) ==="
 fi
 
-echo "=== [4/4] Python Syntax, JSON Dataset (24), and PNG Plot (27) Integrity Check ==="
+echo "=== [4/4] Python Syntax, JSON Dataset (27), and PNG Plot (30) Integrity Check ==="
 python3 -c '
 import glob, json, py_compile
 from PIL import Image
@@ -71,6 +71,6 @@ for f in png_files:
         im.verify()
         assert im.size[0] >= 1200 and im.size[1] >= 800, f"Bad PNG dimensions {im.size} for {f}"
 print(f"ALL VERIFIED: {len(py_files)} Python files | {len(json_files)} JSON datasets | {len(png_files)} PNG plots")
-assert len(json_files) == 24 and len(png_files) == 27
+assert len(json_files) == 27 and len(png_files) == 30
 '
-echo "=== VERIFICATION COMPLETE: 500/500 LEAN THEOREMS & 24/24 EXPERIMENTS PASS ==="
+echo "=== VERIFICATION COMPLETE: 530/530 LEAN THEOREMS & 27/27 EXPERIMENTS PASS ==="
