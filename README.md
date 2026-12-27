@@ -38,7 +38,7 @@ An intensive theoretical, computational, and machine-checked formal verification
 | `experiments/` | 28 deterministic, self-contained Python 3 / NumPy / SciPy simulations + zero-dependency dark-mode plotting library (`darkplot.py`) |
 | `plots/` | 31 visually inspected publication-grade dark-mode PNG figures (`exp1_*` through `exp28_*`) |
 | `results/` | Raw reproducible JSON numerical artifacts for all 28 experiments (`exp1_data.json` – `exp28_data.json`) |
-| `lean/` | Self-contained Lean 4 (`v4.37.1`, zero external dependencies) formal verification suite (**21 library modules + `Audit.lean`, 9,216 lines, 560 / 560 zero-sorry theorems**) |
+| `lean/` | Self-contained Lean 4 (`v4.37.1`, zero external dependencies) formal verification suite (**21 library modules + `Audit.lean`, 8,901 lines, 560 / 560 zero-sorry theorems**) |
 
 ---
 
