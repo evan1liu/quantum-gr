@@ -6,17 +6,17 @@ An intensive theoretical, computational, and machine-checked formal verification
 >
 > **Extended Hypothesis:** *"Also, it's possible that Einstein's GR is wrong — assume this as a possibility, and explore how quantum mechanics scaling up could explain what we perceive as dark energy and dark matter."*
 
-![Grand Multi-Scale Synthesis Across 28 Experiments and 560 Lean 4 Theorems](plots/exp20_grand_synthesis_quantum_to_gr.png)
+![Grand Multi-Scale Synthesis Across 29 Experiments and 590 Lean 4 Theorems](plots/exp20_grand_synthesis_quantum_to_gr.png)
 
 ---
 
 ## Executive Verdict (Strict Epistemic Honesty)
 
-> **We do NOT claim to have solved quantum gravity.** See [`AUDIT.md`](AUDIT.md) for the complete 5-tier epistemic classification (`LEAN-VERIFIED`, `PROVEN-ANALYTICAL`, `NUMERICAL-TOY`, `LITERATURE-BRIDGE`, `OPEN-OBSTRUCTION`) and 19 explicitly triggered failure modes.
+> **We do NOT claim to have solved quantum gravity.** See [`AUDIT.md`](AUDIT.md) for the complete 5-tier epistemic classification (`LEAN-VERIFIED`, `PROVEN-ANALYTICAL`, `NUMERICAL-TOY`, `LITERATURE-BRIDGE`, `OPEN-OBSTRUCTION`) and 20 explicitly triggered failure modes.
 
-1. **Does QM scaling up converge to Einstein's GR?** **Yes — across a vast mesoscopic attractor valley** ($L_* = \sqrt{\ell_P L_H} \approx 47.06\,\mu\text{m}$, residual $O(a/\mathcal{R}_c)$, verified across 19 independent scaling laws to **`0.095%` median relative error**, 18 invariants `≤ 1.49 × 10⁻¹²`, and **560 / 560 zero-sorry Lean 4 theorems**): unitary wavepackets & discrete clock-throttled QCAs converge to GR geodesics, Shapiro delay & $4GM/c^2b$ light bending, timeless Page-Wootters states recover Schrödinger flow & gravitational redshift, microscopic GRANIT Airy mass-dependence converges smoothly onto Einstein's Weak Equivalence Principle, area-law entanglement equilibrium yields $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G_{\text{eff}} T_{\mu\nu}$ with $G_{\text{eff}} = 1/(4\eta)$, Sakharov heat kernels isolate $\int\sqrt{g}\,R$ in the IR, holographic QECC stabilizes bulk geometry doubly exponentially, Lorentzian causal sets recover $D = 4.006 \pm 0.057$, 4D Reuter-Litim FRG flows from a UV fixed point ($d_s = 2$) to a classical 4D GR plateau ($d_s = 4$), and quantum regular-core black holes resolve Einstein's $r=0$ singularity while matching Schwarzschild at large $r$.
-2. **What about a CS / Information & State-Update Universe (`COMPUTATIONAL_SPACETIME.md`, `Exp 25–27`, Lean Wave 12)?** Uncorrelated classical cellular automata ('t Hooft) and positive multiway trees (Wolfram) **fail Bell's inequality / destructive interference**, while fixed spatial grids **fail Fermi-LAT GRB 090510 & `+17.8` dex CPS clock bounds**. By contrast, **unitary Quantum Cellular Automata (QCA)** recover exact Dirac dynamics (`slope = 2.014`), strict Lieb-Robinson light-cones (`P_out = 0.0`), and clock-throttled GR Shapiro geodesics (`0.24%` err); **Church-Rosser confluent rewrite rules** guarantee foliation-independent causal DAGs (`std = 0.00`) & coordinate-free Ollivier-Ricci curvature; and the **Lorentzian IKKT matrix model** demonstrates spontaneous temporal locality & Myers-stabilized 3+1D emergence (`3D/extra = 30.9×`, while honestly revealing pure-bosonic 1+1D collapse).
-3. **Superdeterministic Ontological Mode (`SUPERDETERMINISTIC_SPACETIME.md`, `Exp 28`, Lean Wave 13):** By explicitly breaking measurement independence ($\rho(\lambda\mid a,b)\neq\rho(\lambda)$), our new **100% deterministic classical ontological branch** reproduces exact quantum singlet correlations $-\cos(\Delta\theta)$ (`err = 4.4e-16`), Tsirelson $S = 2\sqrt{2}$ at Hall's proven minimum $D_{\text{TV}} = (\sqrt{2}-1)/3 = 0.1381$ (`I = 0.0463 bits`) with **exact zero FTL signaling** (`0.0e+00`), exact Mach-Zehnder Born interference (`0.0e+00` err) on an `N=64` 't Hooft cogwheel (`branch = 0.0e+00`), and deterministic bit-accumulator GR Shapiro delay (`0.027%` err, `O(a)` slope `1.015`) — while honestly proving its exact cost: knife-edge FTL signaling leakage $|\Delta P_{\text{sig}}| = \epsilon$ under tiny perturbations, exponential decay $S \to 2.0003$ under chaotic/cosmic-quasar RNG mixing, and classical-gravity BMV equivalence iff $D_{\text{TV}} \ge 0.1381$.
+1. **Does QM scaling up converge to Einstein's GR?** **Yes — across a vast mesoscopic attractor valley** ($L_* = \sqrt{\ell_P L_H} \approx 47.06\,\mu\text{m}$, residual $O(a/\mathcal{R}_c)$, verified across 20 independent scaling laws to **`0.089%` median relative error**, 19 invariants `≤ 1.49 × 10⁻¹²`, and **590 / 590 zero-sorry Lean 4 theorems**): unitary wavepackets & discrete clock-throttled QCAs converge to GR geodesics, Shapiro delay & $4GM/c^2b$ light bending, timeless Page-Wootters states recover Schrödinger flow & gravitational redshift, microscopic GRANIT Airy mass-dependence converges smoothly onto Einstein's Weak Equivalence Principle, area-law entanglement equilibrium yields $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G_{\text{eff}} T_{\mu\nu}$ with $G_{\text{eff}} = 1/(4\eta)$, Sakharov heat kernels isolate $\int\sqrt{g}\,R$ in the IR, holographic QECC stabilizes bulk geometry doubly exponentially, Lorentzian causal sets recover $D = 4.006 \pm 0.057$, 4D Reuter-Litim FRG flows from a UV fixed point ($d_s = 2$) to a classical 4D GR plateau ($d_s = 4$), and quantum regular-core black holes resolve Einstein's $r=0$ singularity while matching Schwarzschild at large $r$.
+2. **What about a CS / Information & State-Update Universe (`COMPUTATIONAL_SPACETIME.md`, `Exp 25–27, 29`, Lean Waves 12 & 14)?** Uncorrelated classical cellular automata ('t Hooft) and positive multiway trees (Wolfram) **fail Bell's inequality / destructive interference** regardless of alphabet size ($d \in \{2,3,5,7,11\}$ all locked at $S \le 2$, `nonbinary_cannot_escape_bell`), while unlabeled relational causal posets recover emergent geometry with exact zero relabeling error (`Exp 29`, `causalChain_iso_preserves`) and fixed spatial grids **fail Fermi-LAT GRB 090510 & `+17.8` dex CPS clock bounds**. By contrast, **unitary Quantum Cellular Automata (QCA)** recover exact Dirac dynamics (`slope = 2.014`), strict Lieb-Robinson light-cones (`P_out = 0.0`), and clock-throttled GR Shapiro geodesics (`0.24%` err); **Church-Rosser confluent rewrite rules** guarantee foliation-independent causal DAGs (`std = 0.00`) & coordinate-free Ollivier-Ricci curvature; and the **Lorentzian IKKT matrix model** demonstrates spontaneous temporal locality & Myers-stabilized 3+1D emergence (`3D/extra = 30.9×`, while honestly revealing pure-bosonic 1+1D collapse).
+3. **Superdeterministic Ontological Mode (`SUPERDETERMINISTIC_SPACETIME.md`, `Exp 28–29`, Lean Waves 13–14):** By explicitly breaking measurement independence ($\rho(\lambda\mid a,b)\neq\rho(\lambda)$), our **100% deterministic classical ontological branch** reproduces exact quantum singlet correlations $-\cos(\Delta\theta)$ (`err = 4.4e-16`), Tsirelson $S = 2\sqrt{2}$ at Hall's proven minimum $D_{\text{TV}} = (\sqrt{2}-1)/3 = 0.1381$ (`I = 0.0463 bits`) with **exact zero FTL signaling** (`0.0e+00`), exact Mach-Zehnder Born interference (`0.0e+00` err) on an `N=64` 't Hooft cogwheel (`branch = 0.0e+00`), and alphabet-independent base-$d \in \{2,3,5,8,16\}$ deterministic GR Shapiro delay (`0.027%` err, cross-base spread `slope = 1.000`) — while honestly proving its exact dynamical cost: knife-edge FTL signaling leakage $|\Delta P_{\text{sig}}| = \epsilon$, dynamical chaotic local-map washout $S(0)=2.828 \to S(20)=2.0002$ ($\lambda_{\text{eff}}=0.4114$, `chaos_bernoulli_chsh_ceiling`), and classical-gravity BMV equivalence iff $D_{\text{TV}} \ge 0.1381$.
 4. **Are we close to solving full quantum gravity?** **No.** Deep barriers remain open and are rigorously proven/stress-tested here: (i) Weinberg-Witten spin-2 obstruction on fixed Minkowski backgrounds, (ii) Collins-Perez-Sudarsky 1-loop UV$\to$IR lattice Lorentz violation (`+17.8` orders of magnitude above clock bounds without causal-set/custodial protection), (iii) non-perturbative background-independent Lorentzian emergence & strong-field backreaction, and (iv) black-hole unitarity, wormhole complexity saturation, and macroscopic superposition dynamics (testable via BMV tabletop interferometry).
 5. **Could Einstein's GR be wrong, and could QM scale-up explain Dark Energy & Dark Matter?**
    - **Where GR can still fail (`Exp 14`):** Precision Solar-System PPN, LLR, and GW170817 lock GR down to $10^{-5}\text{–}10^{-16}$ at intermediate scales, leaving **two open windows**: **IR ultra-low acceleration / Hubble curvature (Dark Matter & Dark Energy)** and **UV black-hole horizons / Planck singularities**.
@@ -34,16 +34,16 @@ An intensive theoretical, computational, and machine-checked formal verification
 | [`BEYOND_GR_DARK_SECTOR.md`](BEYOND_GR_DARK_SECTOR.md) | Theoretical & observational analysis of Beyond-GR precision windows and QM scale-up Dark Matter / Dark Energy |
 | [`COMPUTATIONAL_SPACETIME.md`](COMPUTATIONAL_SPACETIME.md) | CS information/state-update ontology ('t Hooft CA, QCA, Wolfram causal-invariant rewriting, Lorentzian IKKT 3+1D emergence) & master predictions table |
 | [`SUPERDETERMINISTIC_SPACETIME.md`](SUPERDETERMINISTIC_SPACETIME.md) | Full Superdeterministic Ontological Mode (Hall $2+6D_{\text{TV}}$ tight no-signaling model, 't Hooft cogwheel Born rule, deterministic GR geodesics, BMV equivalence & fine-tuning audit) |
-| [`AUDIT.md`](AUDIT.md) | Complete formal epistemic audit of all 28 experiments, 560 Lean 4 theorems, axiom hygiene, and 19 failure modes |
-| [`explainer/index.html`](explainer/index.html) | Minimal 3Blue1Brown-style interactive 7-scene visual explainer (Foundation $\to$ Spacetime $\to$ Quantum $\to$ Gravity $\to$ Black Holes $\to$ Dark Matter $\to$ Dark Energy) |
-| `experiments/` | 28 deterministic, self-contained Python 3 / NumPy / SciPy simulations + zero-dependency dark-mode plotting library (`darkplot.py`) |
-| `plots/` | 31 visually inspected publication-grade dark-mode PNG figures (`exp1_*` through `exp28_*`) |
-| `results/` | Raw reproducible JSON numerical artifacts for all 28 experiments (`exp1_data.json` – `exp28_data.json`) |
-| `lean/` | Self-contained Lean 4 (`v4.37.1`, zero external dependencies) formal verification suite (**21 library modules + `Audit.lean`, 8,901 lines, 560 / 560 zero-sorry theorems**) |
+| [`AUDIT.md`](AUDIT.md) | Complete formal epistemic audit of all 29 experiments, 590 Lean 4 theorems, axiom hygiene, and 20 failure modes |
+| [`explainer/index.html`](explainer/index.html) | Minimal 3Blue1Brown-style interactive 7-scene visual explainer (Foundation $\to$ Spacetime $\to$ Quantum $\to$ Gravity $\to$ Black Holes $\to$ Dark Matter $\to$ Dark Energy; open directly offline in any browser) |
+| `experiments/` | 29 deterministic, self-contained Python 3 / NumPy / SciPy simulations + zero-dependency dark-mode plotting library (`darkplot.py`) |
+| `plots/` | 32 visually inspected publication-grade dark-mode PNG figures (`exp1_*` through `exp29_*`) |
+| `results/` | Raw reproducible JSON numerical artifacts for all 29 experiments (`exp1_data.json` – `exp29_data.json`) |
+| `lean/` | Self-contained Lean 4 (`v4.37.1`, zero external dependencies) formal verification suite (**22 library modules + `Audit.lean`, 9,191 lines, 590 / 590 zero-sorry theorems**) |
 
 ---
 
-## Complete Catalog of Numerical Experiments (`Exp 1 – Exp 28`)
+## Complete Catalog of Numerical Experiments (`Exp 1 – Exp 29`)
 
 | # | Experiment | Core Result | Script / Plot / Data |
 |---:|---|---|---|
@@ -66,7 +66,7 @@ An intensive theoretical, computational, and machine-checked formal verification
 | 17 | **Quantum Black-Hole Page Curve & GW Horizon Echoes** | 12-qubit Page curve err `0.0068 bits`, Hayden-Preskill `0.27→1.94 bits`, Regge-Wheeler QNM $0.3689-0.0890i$, echo cavity slope `2.0004` (`0.02%` err) | [code](experiments/exp17_quantum_black_hole_page_curve.py) · [fig](plots/exp17_quantum_black_hole_page_curve.png) · [json](results/exp17_data.json) |
 | 18 | **CMB 3rd-Peak Crucible, Fuzzy Jeans & Lensing Slip** | Tight-coupling CMB (CDM $z_{\text{eq}}=3430$ vs Baryons $536$), Fuzzy DM $k_{1/2}\propto m^{0.478}$ ($10^{-22}\text{ eV}$ `0.024` at $k=8$), $f(R)$ slip $\eta\to 0.501, \Sigma/\mu\to 0.750$ | [code](experiments/exp18_emergent_gravity_cmb_and_lensing.py) · [fig](plots/exp18_emergent_gravity_cmb_and_lensing.png) · [json](results/exp18_data.json) |
 | 19 | **Holographic Quantum Error Correction (ADH & HaPPY)** | 3-qutrit ADH & `[[5,1,3]]` HaPPY exact Harlow RT (`1e-15`), bulk erasure reconstruction (`5.7e-16`), `0→2 bit` wedge jump, doubly-exponential $1.86\times 10^{-42}$ error at $L=5$ | [code](experiments/exp19_quantum_error_correction_holography.py) · [fig](plots/exp19_quantum_error_correction_holography.png) · [json](results/exp19_data.json) |
-| 20 | **Grand 61-Decade Multi-Scale Convergence Synthesis** | Live meta-audit across corpus: 19 scaling laws median err `0.095%`, 18 invariants $\le 1.49\times 10^{-12}$, $L_*=47.06\,\mu\text{m}$ GR valley, **560/560 Lean suite** | [code](experiments/exp20_grand_synthesis_quantum_to_gr.py) · [fig](plots/exp20_grand_synthesis_quantum_to_gr.png) · [json](results/exp20_data.json) |
+| 20 | **Grand 61-Decade Multi-Scale Convergence Synthesis** | Live meta-audit across corpus: 20 scaling laws median err `0.089%`, 19 invariants $\le 1.49\times 10^{-12}$, $L_*=47.06\,\mu\text{m}$ GR valley, **590/590 Lean suite** | [code](experiments/exp20_grand_synthesis_quantum_to_gr.py) · [fig](plots/exp20_grand_synthesis_quantum_to_gr.png) · [json](results/exp20_data.json) |
 | 21 | **CPS Lattice Lorentz Violation & Nonlinear Regge Closure** | 1-loop 3D lattice LIV plateau $c_{\text{CPS}}=11.2673$ (Ward err $2.0\times 10^{-8}$, **`+17.8 dex` clock violation**); 2+1D nonlinear Regge error `0.24% → 81.0%` near closure | [code](experiments/exp21_cps_lorentz_and_nonlinear_regge.py) · [fig](plots/exp21_cps_lorentz_and_nonlinear_regge.png) · [json](results/exp21_data.json) |
 | 22 | **Page-Wootters Emergent Time & Susskind Complexity** | Timeless WDW state (`3.7e-14`) $\to$ Schrödinger flow (`4.8e-15`) & exact GR redshift, clock entanglement (`7.8e-16`); chaotic GUE Krylov saturates at `0.967 × (D-1)/2` | [code](experiments/exp22_emergent_time_page_wootters_and_complexity.py) · [fig](plots/exp22_emergent_time_page_wootters_and_complexity.png) · [json](results/exp22_data.json) |
 | 23 | **Asymptotic Safety FRG Flow & Quantum WEP** | 4D Reuter-Litim UV FP $(0.7073, 0.1932)$ (`0.00e+00`), $d_s: 4.000\to 2.000$, $G$ plateau (`9.3e-5`); GRANIT Airy zeros (`2.5e-5`), WEP floor $\langle z\rangle_1\propto m^{-0.6667}$ | [code](experiments/exp23_asymptotic_safety_rg_and_wep.py) · [fig](plots/exp23_asymptotic_safety_rg_and_wep.png) · [json](results/exp23_data.json) |
@@ -75,6 +75,7 @@ An intensive theoretical, computational, and machine-checked formal verification
 | 26 | **Wolfram-Style Rule Rewriting & Causal Invariance** | Confluent `BA->AB` `std=0.00` (40 foliations) vs `17` finals; coordinate-free $d_H\to 1.757$; `+36` rewrite defect $\Delta\kappa_{\text{OR}}=-0.133$ ($r=-0.952$); `11/30` manifold; positive multiway `V=0.00` | [code](experiments/exp26_wolfram_hypergraph_causal_invariance.py) · [fig](plots/exp26_wolfram_hypergraph_causal_invariance.png) · [json](results/exp26_data.json) |
 | 27 | **Lorentzian IKKT 3+1D Emergence & Predictions Map** | Matrix locality `71.7×`, bosonic 1D collapse (`5.56×`) vs Myers 3+1D (`30.9×`); GRB 090510 falsifies `n=1` CA (`1.163s`) vs `n=2` QCA (`6.5e-18s`); Holometer `636×` Hogan; 8-channel scorecard | [code](experiments/exp27_background_independent_3plus1d_emergence.py) · [fig](plots/exp27_background_independent_3plus1d_emergence.png) · [json](results/exp27_data.json) |
 | 28 | **Superdeterministic Ontological Micro-Model & GR** | Hall-tight 8-state $S=2.8284$ ($D_{\text{TV}}=0.1381$, `0.0463 bits`, no-sig `0.0e+00`), singlet `4.4e-16`; 't Hooft cogwheel Born `0.0e+00`; det-CA GR Shapiro `0.027%` (`slope 1.015`); FTL leak `1.0000` | [code](experiments/exp28_superdeterministic_ontological_gr.py) · [fig](plots/exp28_superdeterministic_ontological_gr.png) · [json](results/exp28_data.json) |
+| 29 | **Pre-Binary $d$-ary State Machines & Dynamical Local SD** | $d\in\{2,3,5,7,11\}$ Bell locked `2.000` (`4.4e-16`), unlabeled poset $D_{\text{MM}}=2.004$ (`0.0` relabel err); chaotic local map $F_{1/6}$ washes $S\to 2.0002$ ($\lambda_{\text{eff}}=0.411, R^2=0.9985$); base-$d$ GR Shapiro `0.027%` (`spread slope 1.000`) | [code](experiments/exp29_prebinary_and_dynamical_sd.py) · [fig](plots/exp29_prebinary_and_dynamical_sd.png) · [json](results/exp29_data.json) |
 
 ---
 
@@ -82,30 +83,34 @@ An intensive theoretical, computational, and machine-checked formal verification
 
 ### 1. One-Command Full Verification Harness (`verify_all.sh`)
 ```bash
-# Zero-cache Lean 4 build (560/560 theorems) + axiom audit + Python/JSON/PNG integrity check (~25s):
+# Zero-cache Lean 4 build (590/590 theorems) + axiom audit + Python/JSON/PNG integrity check (~25s):
 ./verify_all.sh
 
-# Full end-to-end reproduction including re-executing all 28 numerical experiments (~4 min):
+# Full end-to-end reproduction including re-executing all 29 numerical experiments (~4 min):
 ./verify_all.sh --run-all
 ```
 
-### 2. Machine-Check All 560 Lean 4 Theorems (Zero-Cache Build + Axiom Audit)
+### 2. Machine-Check All 590 Lean 4 Theorems (Zero-Cache Build + Axiom Audit)
 ```bash
 cd lean
 lake clean && lake build
 lake env lean QuantumGR/Audit.lean
 ```
-Expected result: `Build completed successfully (47 jobs)`, 560 `#print axioms` lines, **0 `sorry`, 0 `native_decide`, 0 custom axioms** (`196` strictly axiom-free, `364` standard core axioms only).
+Expected result: `Build completed successfully (49 jobs)`, 590 `#print axioms` lines, **0 `sorry`, 0 `native_decide`, 0 custom axioms** (`207` strictly axiom-free, `383` standard core axioms only).
 
-### 3. Re-Run Individual Numerical Experiments (Python 3 + NumPy + SciPy + Pillow)
+### 3. Re-Run Individual Numerical Experiments & Interactive Explainer
 ```bash
-# Run any individual experiment (each regenerates its plot in plots/ and raw JSON in results/):
+# Open the self-contained 3b1b interactive explainer directly in any browser (zero external dependencies):
+open explainer/index.html
+
+# Run individual experiments (each regenerates its plot in plots/ and raw JSON in results/):
 python3 experiments/exp20_grand_synthesis_quantum_to_gr.py
 python3 experiments/exp25_qca_dirac_and_thooft_ca.py
 python3 experiments/exp26_wolfram_hypergraph_causal_invariance.py
 python3 experiments/exp27_background_independent_3plus1d_emergence.py
 python3 experiments/exp28_superdeterministic_ontological_gr.py
+python3 experiments/exp29_prebinary_and_dynamical_sd.py
 
-# Or reproduce all 28 experiments sequentially:
+# Or reproduce all 29 experiments sequentially:
 for f in $(ls experiments/exp*.py | sort -V); do python3 "$f" || exit 1; done
 ```

@@ -19,12 +19,13 @@ import QuantumGR.AsymptoticSafetyAndWEP
 import QuantumGR.SingularityResolutionAndSwampland
 import QuantumGR.ComputationalSpacetime
 import QuantumGR.SuperdeterministicSpacetime
+import QuantumGR.PreBinaryAndDynamicalSD
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (560 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11 + 30 W12 + 30 W13).
+formal verification suite (590 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11 + 30 W12 + 30 W13 + 30 W14).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -674,3 +675,37 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.clockAccum_shapiro_pos
 #print axioms QuantumGR.clockAccum_shapiro_monotone
 #print axioms QuantumGR.bmv_sd_mimics_quantum_iff
+
+-- ============================================================================
+-- 22. QuantumGR.PreBinaryAndDynamicalSD (30 public theorems — Wave 14)
+-- ============================================================================
+#print axioms QuantumGR.tvDist_reindex
+#print axioms QuantumGR.hvCorr_reindex
+#print axioms QuantumGR.sdChshCorr_reindex
+#print axioms QuantumGR.marginal_reindex
+#print axioms QuantumGR.dary_bell_bound_invariant
+#print axioms QuantumGR.dary_hall_bound_invariant
+#print axioms QuantumGR.nonbinary_cannot_escape_bell
+#print axioms QuantumGR.relabeling_preserves_zero_signaling
+#print axioms QuantumGR.powF_nonneg
+#print axioms QuantumGR.powF_le_one
+#print axioms QuantumGR.powF_strict_anti_mono
+#print axioms QuantumGR.powF_add
+#print axioms QuantumGR.dynamical_tv_decay_iter
+#print axioms QuantumGR.dynamical_chsh_decay_bound
+#print axioms QuantumGR.chaos_bernoulli_chsh_ceiling
+#print axioms QuantumGR.sd_survival_requires_noncontractive
+#print axioms QuantumGR.dary_normalized_speed_invariant
+#print axioms QuantumGR.dary_carry_rem_bound
+#print axioms QuantumGR.dary_clockAccum_err_lt_one
+#print axioms QuantumGR.dary_clockAccum_scaled_err_bound
+#print axioms QuantumGR.dary_shapiro_delay_base_invariant
+#print axioms QuantumGR.dary_shapiro_pos_and_monotone
+#print axioms QuantumGR.dary_vs_binary_trajectory_gap
+#print axioms QuantumGR.causalIso_refl
+#print axioms QuantumGR.causalIso_symm
+#print axioms QuantumGR.causalIso_trans
+#print axioms QuantumGR.causalInterval_iso_iff
+#print axioms QuantumGR.causalChain_iso_preserves
+#print axioms QuantumGR.causal_irrefl_iso
+#print axioms QuantumGR.causal_trans_iso
