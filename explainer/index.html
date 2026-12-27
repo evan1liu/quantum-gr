@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum-GR — From States to Spacetime</title>
+<style>
+:root{--bg:#070a12;--bg2:#0d1324;--fg:#eef2ff;--muted:#8894b4;--faint:rgba(148,163,184,.16);
+  --cyan:#58c4dd;--gold:#f4c452;--coral:#fc6255;--emerald:#83c167;--violet:#b185db;
+  --serif:"STIX Two Text","Cambria Math","Times New Roman",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+.app{display:flex;flex-direction:column;height:100%;background:radial-gradient(ellipse 76% 66% at 50% 44%,var(--bg2) 0%,var(--bg) 74%)}
+nav.chapters{height:48px;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.2vw,28px);padding:0 18px;border-bottom:1px solid var(--faint);flex-shrink:0}
+nav.chapters button{background:none;border:0;color:var(--muted);font:500 13px/1 var(--sans);letter-spacing:.02em;padding:15px 4px;position:relative;cursor:pointer;transition:color .2s;white-space:nowrap}
+nav.chapters button:hover,nav.chapters button[aria-selected="true"]{color:var(--fg)}
+nav.chapters button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cyan);box-shadow:0 0 10px rgba(88,196,221,.65);border-radius:2px}
+main.stage{flex:1;position:relative;min-height:0}
+canvas#cv{display:block;width:100%;height:100%}
+footer.dock{padding:10px 24px 16px;display:flex;flex-direction:column;align-items:center;gap:11px;background:linear-gradient(180deg,rgba(7,10,18,0) 0%,rgba(7,10,18,.92) 34%);flex-shrink:0}
+p.caption{max-width:740px;text-align:center;font:400 clamp(14.5px,1.5vw,16.5px)/1.42 var(--serif);color:#dde4f7;text-wrap:balance}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;min-height:32px}
+.icon-btn,.text-btn{background:rgba(255,255,255,.04);border:1px solid var(--faint);color:var(--fg);cursor:pointer;transition:background .18s,border-color .18s,color .18s;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn{width:32px;height:32px;border-radius:50%}
+.text-btn{height:30px;padding:0 12px;border-radius:999px;font:500 12px/1 var(--sans);color:var(--muted)}
+.icon-btn:hover,.text-btn:hover{background:rgba(88,196,221,.12);border-color:rgba(88,196,221,.45);color:var(--fg)}
+.seg{display:inline-flex;background:rgba(255,255,255,.035);border:1px solid var(--faint);border-radius:999px;padding:2px;gap:2px}
+.seg button{background:none;border:0;color:var(--muted);font:500 12px/1 var(--sans);padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+.seg button:hover{color:var(--fg)}
+.seg button.on{background:rgba(88,196,221,.18);color:var(--cyan)}
+.slider-wrap{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--sans);color:var(--muted)}
+.slider-wrap span.val{font:500 11.5px/1 var(--mono);color:var(--fg);min-width:56px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:156px;height:3px;border-radius:3px;background:rgba(148,163,184,.24);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(88,196,221,.6);cursor:pointer;border:2px solid #070a12}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--cyan);border:2px solid #070a12;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(4,6,12,.72);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.scrim.open{display:flex}
+.sheet{width:min(500px,92vw);background:#0c1120;border:1px solid rgba(148,163,184,.24);border-radius:14px;padding:22px 24px;box-shadow:0 24px 64px rgba(0,0,0,.62)}
+.sheet h2{font:500 18px/1.25 var(--serif);color:var(--fg);margin-bottom:8px}
+.sheet .eq{font:italic 16px/1.4 var(--serif);color:var(--cyan);padding:10px 12px;background:rgba(88,196,221,.07);border-radius:8px;margin-bottom:14px;text-align:center}
+.sheet .eq sub,.sheet .eq sup{font-size:70%;font-style:normal}
+.sheet dl{display:grid;grid-template-columns:86px 1fr;gap:9px 14px;font:400 12.5px/1.48 var(--sans)}
+.sheet dt{color:var(--muted);font-weight:500}
+.sheet dd{color:#d7dff4}
+.sheet dd code{font:500 11.5px var(--mono);color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="chapters" id="nav" role="tablist" aria-label="Physics Chapters"></nav>
+  <main class="stage"><canvas id="cv"></canvas></main>
+  <footer class="dock">
+    <p class="caption" id="cap"></p>
+    <div class="controls" id="ctrl"></div>
+  </footer>
+</div>
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet"><h2 id="mTitle"></h2><div class="eq" id="mEq"></div><dl id="mBody"></dl></div>
+</div>
+<script>
+(() => {
+  const C = { cyan:'#58c4dd', gold:'#f4c452', coral:'#fc6255', emerald:'#83c167', violet:'#b185db', fg:'#eef2ff', muted:'#8894b4' };
+  const SERIF = '"STIX Two Text","Cambria Math","Times New Roman",Georgia,serif';
+  const SANS = '-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif';
+  const MONO = '"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace';
+  const SCENES = [
+    { name:'Foundation', eq:'s(t + 1) = F(s(t))', ctrl:{ type:'found' },
+      cap:'At the bottom, there is no space or time — only discrete states rewritten by local rules.',
+      math:{ title:'Discrete State-Update Ontology', eq:'s(t + 1) = F(s(t)),   Diamond(F) ⇒ Unique Causal DAG',
+        mech:'Space and time are absent at the base layer; only finite states and local rewrite rules exist.',
+        proof:'Exp 26 (40 foliations, std = 0.00) and Lean diamond_implies_confluent, confluent_unique_normal_form.',
+        gap:'Only 36.7% of simple combinatorial rewrite rules grow smooth manifold-like geometry.' } },
+    { name:'Spacetime', eq:'c = Δx / Δt = 1',
+      cap:'Space is the web of causal links; time is simply the tick count of updates.',
+      ctrl:{ type:'slider', label:'Scale', def:0.72, fmt:v => v < 0.35 ? 'Micro' : v > 0.72 ? 'Macro' : 'Meso' },
+      math:{ title:'Emergent Metric & Strict Light Cone', eq:'P_{out}(|x − x_0| > t) = 0,   D_{MM} → 4.006 ± 0.057',
+        mech:'Causal partial orders recover Lorentzian dimension, proper time, and a strict causal speed limit.',
+        proof:'Exp 11 (D = 4.006), Exp 25 (P_out = 0.0) and Lean qcaIter_point_light_cone.',
+        gap:'Fixed regular grids violate Lorentz clocks by +17.8 dex (Exp 21); causal randomness is required.' } },
+    { name:'Quantum', eq:'|S_{CHSH}| ≤ 2 + 6 D_{TV}', ctrl:{ type:'quantum' },
+      cap:'Plain bits stall at Bell’s ceiling of 2; complex phase or Big Bang correlation reaches 2.83.',
+      math:{ title:'The State-Type Fork: Bits vs Phase vs Superdeterminism', eq:'Bits: S ≤ 2   |   Phase or SD: S = 2√2 ≈ 2.828 (I = 0.046 bits)',
+        mech:'Reaching Tsirelson 2√2 requires either unitary complex phase (QCA) or Big Bang measure correlation (D_TV ≥ 0.138).',
+        proof:'Exp 25 & Exp 28 (NS err = 0.0) and Lean hall_chsh_universal_upper_bound, sdModel_asymmetric_perturbation_signaling.',
+        gap:'Superdeterminism lacks a local dynamical law and leaks FTL signaling linearly under tiny ε noise.' } },
+    { name:'Gravity', eq:'c_{eff}(x) = 1 − Φ(x)',
+      cap:'Energy slows local update clocks — curved geodesics are simply paths of least update ticks.',
+      ctrl:{ type:'slider', label:'Mass M', def:0.65, fmt:v => v.toFixed(2) },
+      math:{ title:'Clock Throttling & Entanglement Curvature', eq:'δS_{EE} = δ⟨K⟩  ⇒  G_{μν} + Λg_{μν} = 8πG T_{μν}',
+        mech:'Concentrated energy throttles local update rates, deflecting wavepackets along exact curved GR geodesics.',
+        proof:'Exp 2, Exp 3, Exp 25 & Exp 28 (GR Shapiro err 0.027%–0.24%) and Lean clockAccum_scaled_err_bound, jacobson_null_cone_tensor.',
+        gap:'Linearized emergence diverges 81% near strong-field closure (Exp 21); Weinberg-Witten blocks flat-space gravitons.' } },
+    { name:'Black Holes', eq:'I_{BH} = A / 4ℓ_P^2',
+      cap:'A horizon freezes updates, caps stored bits on its surface area, and replaces the singularity with a Planck core.',
+      ctrl:{ type:'slider', label:'Evolution', def:0.64, fmt:v => v < 0.25 ? 'Collapse' : v < 0.5 ? 'Horizon' : 'Page' },
+      math:{ title:'Holographic Bound, Regular Core & Page Curve', eq:'K_{max} = 24 / ℓ^4  (r = 0 finite),   S_{rad}(t → t_{evap}) → 0',
+        mech:'At c_eff → 0, information packs strictly onto boundary area A while unitary evaporation returns entropy to zero.',
+        proof:'Exp 17 (Page err 0.0068 bits), Exp 24 (Hayward core) and Lean haywardF_core_regular, qes_zero_end_unitary.',
+        gap:'Inner Cauchy-horizon stability and full 3+1D microscopic scrambling remain open.' } },
+    { name:'Dark Matter', eq:'T_{vir} < T_c  ⇔  Superfluid',
+      cap:'Hidden-sector states condense into a galactic superfluid, then melt into collisionless particles in hot clusters.',
+      ctrl:{ type:'slider', label:'Scale', def:0.18, fmt:v => v < 0.45 ? 'Galaxy' : v > 0.55 ? 'Cluster' : 'Transition' },
+      math:{ title:'Superfluid Phase Transition Across Halo Scales', eq:'M_* ≈ 2.0 × 10^{14} M_☉   (f_{BEC}: 99.95% Galaxy → 0% Cluster)',
+        mech:'Cold galaxies support coherent superfluid phonons (flat v(r)); hot cluster collisions melt into particle halos.',
+        proof:'Exp 12 (BTFR 3.999, Bullet Δx = 4.73), Exp 16 & Exp 18 and Lean superfluid_galaxy_vs_cluster_monotone, verlinde_btfr_fourth_power_law.',
+        gap:'Pure baryon-only modified GR fails Saturn (+5.11 dex), Bullet Cluster, and CMB 3rd peak; phonon UV completion stays open.' } },
+    { name:'Dark Energy', eq:'ρ_{DE} I_H = 3c^2 M_P^2 / 8ℓ_P^2',
+      cap:'A finite cosmic horizon caps total bits, slashing vacuum energy 122 orders of magnitude down to dark energy.',
+      ctrl:{ type:'slider', label:'Horizon', def:0.85, fmt:v => v < 0.35 ? 'Early' : v > 0.72 ? 'Today' : 'Mid' },
+      math:{ title:'Holographic Cosmic Memory Ceiling', eq:'I_H = π(L_H / ℓ_P)^2 ≈ 2.27 × 10^{122} bits,   ρ_{DE} ∝ 1 / L_H^2',
+        mech:'Null-cone decoupling stops UV modes gravitating; horizon holography caps active vacuum energy near observed ρ_DE.',
+        proof:'Exp 13 & Exp 27 (CKN 1.46× obs, null flux 8.9e-15) and Lean compDE_mul_horizonBits_invariant.',
+        gap:'Deriving the exact 10⁻¹²² scale dynamically without initial separatrix tuning remains unsolved.' } }
+  ];
+
+  const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; };
+  const fmtHtml = (s) => s.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9☉*]+)/g, '<sub>$1</sub>')
+    .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([0-9−.+]+)/g, '<sup>$1</sup>');
+
+  // Deterministic procedural geometry data
+  const r0 = rng(42);
+  const NODES = Array.from({ length: 19 }, (_, i) => {
+    const ring = i === 0 ? 0 : i < 7 ? 1 : 2, cnt = ring === 1 ? 6 : 12, idx = ring === 1 ? i - 1 : i - 7;
+    const ang = (idx / cnt) * Math.PI * 2 + (ring === 2 ? 0.25 : 0.1) + (r0() - 0.5) * 0.22;
+    const rad = ring === 0 ? 0 : (ring === 1 ? 0.36 : 0.78) * (0.9 + r0() * 0.2);
+    return { x: Math.cos(ang) * rad, y: Math.sin(ang) * rad * 0.76, ph: r0() * 6.28, st: i % 3 };
+  });
+  const EDGES = [];
+  for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++)
+    if (Math.hypot(NODES[i].x - NODES[j].x, NODES[i].y - NODES[j].y) < 0.56) EDGES.push([i, j]);
+
+  const r1 = rng(108);
+  const EVENTS = Array.from({ length: 140 }, () => {
+    const u = r1() * 2 - 1, v = r1() * 2 - 1;
+    return { x: (u - v) * 0.5, t: (u + v) * 0.5 };
+  });
+  const r5 = rng(303);
+  const DM_PARTS = Array.from({ length: 84 }, (_, i) => {
+    const rad = Math.sqrt(r5()) * 0.32, ang = r5() * Math.PI * 2;
+    return { side: i % 2 === 0 ? -1 : 1, ox: Math.cos(ang) * rad, oy: Math.sin(ang) * rad, sz: 1.9 + r5() * 2.1 };
+  });
+
+  // State synced with URL query params & Hive Workspace SDK
+  const qs = new URLSearchParams(location.search);
+  const state = {
+    scene: clamp(parseInt(qs.get('scene') ?? '0', 10) || 0, 0, SCENES.length - 1),
+    playing: true, t: 1.4, tick: 3, fade: 1,
+    confluent: (qs.get('mode') || 'confluent') !== 'chaotic',
+    qMode: ['bits','phase','sd'].includes(qs.get('mode')) ? qs.get('mode') : 'phase',
+    qPhi: 0.0, qNoise: 0.0,
+    vals: SCENES.map(s => s.ctrl.def ?? 0.6),
+    mathOpen: qs.get('math') === '1'
+  };
+  if (qs.has('val')) state.vals[state.scene] = clamp(parseFloat(qs.get('val')) || 0.5, 0, 1);
+
+  const pushHive = () => {
+    try { window.hive?.setState?.({ scene: state.scene, qMode: state.qMode, confluent: state.confluent, val: state.vals[state.scene] }); } catch {}
+  };
+  try {
+    const hs = window.hive?.state;
+    if (hs && typeof hs.scene === 'number') {
+      state.scene = clamp(hs.scene, 0, SCENES.length - 1);
+      if (hs.qMode) state.qMode = hs.qMode;
+      if (typeof hs.confluent === 'boolean') state.confluent = hs.confluent;
+      if (typeof hs.val === 'number') state.vals[state.scene] = clamp(hs.val, 0, 1);
+    }
+    window.hive?.onState?.(s => { if (s && typeof s.scene === 'number' && s.scene !== state.scene) selectScene(s.scene, true); });
+  } catch {}
+
+  const $ = (id) => document.getElementById(id);
+  const nav = $('nav'), cap = $('cap'), ctrl = $('ctrl'), scrim = $('scrim'), cv = $('cv'), ctx = cv.getContext('2d');
+  SCENES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.textContent = s.name; b.role = 'tab'; b.onclick = () => selectScene(i); nav.appendChild(b);
+  });
+
+  function openMath(show) {
+    state.mathOpen = show;
+    scrim.classList.toggle('open', show);
+    if (show) {
+      const m = SCENES[state.scene].math;
+      $('mTitle').textContent = m.title;
+      $('mEq').innerHTML = fmtHtml(m.eq);
+      $('mBody').innerHTML = `<dt>Mechanism</dt><dd>${m.mech}</dd><dt>Verified</dt><dd><code>${m.proof}</code></dd><dt>Boundary</dt><dd>${m.gap}</dd>`;
+    }
+  }
+  scrim.addEventListener('click', (e) => { if (e.target === scrim) { e.stopPropagation(); openMath(false); } });
+
+  function makeSeg(items, active, onPick) {
+    const w = document.createElement('div'); w.className = 'seg';
+    items.forEach(([lbl, val]) => {
+      const b = document.createElement('button'); b.textContent = lbl;
+      if (val === active) b.className = 'on';
+      b.onclick = () => onPick(val); w.appendChild(b);
+    });
+    return w;
+  }
+  function makeSlider(labelTxt, init, fmt, onChg) {
+    const w = document.createElement('label'); w.className = 'slider-wrap';
+    const lb = document.createElement('span'); lb.textContent = labelTxt;
+    const inp = document.createElement('input');
+    inp.type = 'range'; inp.min = 0; inp.max = 1; inp.step = 0.005; inp.value = init;
+    const out = document.createElement('span'); out.className = 'val'; out.textContent = fmt(init);
+    inp.oninput = () => { const v = parseFloat(inp.value); out.textContent = fmt(v); onChg(v); };
+    w.append(lb, inp, out); return w;
+  }
+
+  function renderControls() {
+    const s = SCENES[state.scene];
+    [...nav.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === state.scene)));
+    cap.textContent = s.cap; ctrl.innerHTML = '';
+
+    const pp = document.createElement('button'); pp.className = 'icon-btn';
+    pp.title = state.playing ? 'Pause (Space)' : 'Play (Space)'; pp.setAttribute('aria-label', pp.title);
+    pp.innerHTML = state.playing
+      ? '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="2.8" height="9" rx="1"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="1"/></svg>'
+      : '<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5l7.5 4.5L3 10.5z"/></svg>';
+    pp.onclick = () => { state.playing = !state.playing; renderControls(); }; ctrl.appendChild(pp);
+
+    if (s.ctrl.type === 'found') {
+      const st = document.createElement('button'); st.className = 'text-btn'; st.textContent = 'Step F';
+      st.onclick = () => { state.tick++; state.t += 0.9; }; ctrl.appendChild(st);
+      ctrl.appendChild(makeSeg([['Confluent', true], ['Chaotic', false]], state.confluent, v => { state.confluent = v; pushHive(); renderControls(); }));
+    } else if (s.ctrl.type === 'quantum') {
+      ctrl.appendChild(makeSeg([['Bits', 'bits'], ['Phase', 'phase'], ['Superdet.', 'sd']], state.qMode, v => { state.qMode = v; pushHive(); renderControls(); }));
+      ctrl.appendChild(state.qMode === 'sd'
+        ? makeSlider('Noise ε', state.qNoise, v => (v * 0.1).toFixed(3), v => { state.qNoise = v; })
+        : makeSlider('Phase φ', state.qPhi, v => `${(v * 2).toFixed(2)}π`, v => { state.qPhi = v; }));
+    } else {
+      ctrl.appendChild(makeSlider(s.ctrl.label, state.vals[state.scene], s.ctrl.fmt, v => { state.vals[state.scene] = v; pushHive(); }));
+    }
+    const mb = document.createElement('button'); mb.className = 'text-btn'; mb.textContent = 'Math';
+    mb.onclick = () => openMath(true); ctrl.appendChild(mb);
+  }
+
+  function selectScene(i, silent) {
+    state.scene = clamp(i, 0, SCENES.length - 1); state.fade = 0.05; openMath(false); renderControls(); if (!silent) pushHive();
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.mathOpen) return openMath(false);
+    if (e.key === 'ArrowRight') selectScene((state.scene + 1) % SCENES.length);
+    else if (e.key === 'ArrowLeft') selectScene((state.scene + SCENES.length - 1) % SCENES.length);
+    else if (e.key === ' ') { e.preventDefault(); state.playing = !state.playing; renderControls(); }
+  });
+
+  // Canvas drawing & rich math typography helpers (native sub/superscripts!)
+  function parseRich(str) {
+    const parts = []; const re = /(_\{[^}]+\}|_[A-Za-z0-9☉*]+|\^\{[^}]+\}|\^[0-9−.+]+)/g;
+    let last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) parts.push({ t: str.slice(last, m.index), k: 0 });
+      const tok = m[0], k = tok[0] === '_' ? -1 : 1;
+      parts.push({ t: tok[1] === '{' ? tok.slice(2, -1) : tok.slice(1), k });
+      last = re.lastIndex;
+    }
+    if (last < str.length) parts.push({ t: str.slice(last), k: 0 });
+    return parts;
+  }
+  function drawRich(str, x, y, style, sz, fam, col, align = 'left', halo = false) {
+    const parts = parseRich(str), subSz = Math.round(sz * 0.68);
+    ctx.save();
+    let total = 0;
+    const widths = parts.map(p => {
+      ctx.font = `${p.k ? '' : style} ${p.k ? subSz : sz}px ${fam}`.trim();
+      const mw = ctx.measureText(p.t).width; total += mw; return mw;
+    });
+    let cx = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+    ctx.textAlign = 'left'; ctx.fillStyle = col;
+    parts.forEach((p, idx) => {
+      ctx.font = `${p.k ? '' : style} ${p.k ? subSz : sz}px ${fam}`.trim();
+      const yy = y + (p.k < 0 ? sz * 0.24 : p.k > 0 ? -sz * 0.34 : 0);
+      if (halo) { ctx.strokeStyle = 'rgba(7,10,18,.88)'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText(p.t, cx, yy); }
+      ctx.fillText(p.t, cx, yy); cx += widths[idx];
+    });
+    ctx.restore();
+  }
+  const hud = (w, eq, rd, col = C.cyan) => {
+    drawRich(eq, 34, 40, 'italic', 19, SERIF, 'rgba(238,242,255,.9)', 'left');
+    drawRich(rd, w - 34, 38, '500', 13, MONO, col, 'right');
+  };
+  const label = (txt, x, y, col = C.muted, align = 'center', sz = 12) => drawRich(txt, x, y, '500', sz, SANS, col, align, true);
+  function dot(x, y, r, col, glow = 0) {
+    ctx.save(); if (glow) { ctx.shadowColor = col; ctx.shadowBlur = glow; }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function line(a, b, c, d, col, lw = 1.5, dash = []) {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); ctx.restore();
+  }
+  function arrow(x1, y1, x2, y2, col, lw = 1.8, head = 7) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    line(x1, y1, x2, y2, col, lw);
+    ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(a - 0.42), y2 - head * Math.sin(a - 0.42));
+    ctx.lineTo(x2 - head * Math.cos(a + 0.42), y2 - head * Math.sin(a + 0.42));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function axes(x0, x1, y0, y1, xl, yl) {
+    arrow(x0, y0, x1 + 8, y0, rgba(C.fg, 0.35), 1.4, 6);
+    arrow(x0, y0, x0, y1 - 8, rgba(C.fg, 0.35), 1.4, 6);
+    label(xl, (x0 + x1) * 0.5, y0 + 22, C.muted, 'center', 11.5);
+    label(yl, x0 - 12, y1 - 4, C.muted, 'right', 11.5);
+  }
+
+  // ==================== 0. FOUNDATION ====================
+  function drawFoundation(w, h, t) {
+    const cx = w * 0.39, cy = h * 0.51, sc = Math.min(w * 0.34, h * 0.39);
+    const active = state.tick + Math.floor(t * 0.9), focus = active % NODES.length;
+    const pts = NODES.map((n, i) => ({
+      x: cx + (n.x + Math.sin(t * 0.55 + n.ph) * 0.03) * sc,
+      y: cy + (n.y + Math.cos(t * 0.48 + n.ph) * 0.03) * sc,
+      st: (n.st + Math.floor((active + i) / 3)) % 3
+    }));
+    EDGES.forEach(([i, j]) => {
+      const hot = i === focus || j === focus;
+      line(pts[i].x, pts[i].y, pts[j].x, pts[j].y, hot ? rgba(C.gold, 0.72) : rgba(C.cyan, 0.19), hot ? 2.1 : 1.1);
+    });
+    const pulse = (t * 0.9) % 1;
+    ctx.strokeStyle = rgba(C.gold, (1 - pulse) * 0.55); ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(pts[focus].x, pts[focus].y, 10 + pulse * 56, 0, Math.PI * 2); ctx.stroke();
+    const cols = [C.cyan, C.violet, C.gold];
+    pts.forEach((p, i) => dot(p.x, p.y, i === focus ? 7.5 : 4.8, i === focus ? C.gold : cols[p.st], i === focus ? 18 : 7));
+    label('local rewrite F', pts[focus].x, pts[focus].y - 18, C.gold, 'center', 11.5);
+
+    const rx = w * 0.78, ry = h * 0.51, dr = Math.min(w * 0.10, h * 0.16);
+    const top = [rx, ry - dr * 1.15], L = [rx - dr, ry], R = [rx + dr, ry], bot = [rx, ry + dr * 1.15];
+    arrow(top[0] - 8, top[1] + 10, L[0] + 8, L[1] - 10, C.cyan, 2);
+    arrow(top[0] + 8, top[1] + 10, R[0] - 8, R[1] - 10, C.gold, 2);
+    dot(top[0], top[1], 6, C.fg, 10); dot(L[0], L[1], 6, C.cyan, 10); dot(R[0], R[1], 6, C.gold, 10);
+    if (state.confluent) {
+      arrow(L[0] + 8, L[1] + 10, bot[0] - 8, bot[1] - 10, C.emerald, 2);
+      arrow(R[0] - 8, R[1] + 10, bot[0] + 8, bot[1] - 10, C.emerald, 2);
+      dot(bot[0], bot[1], 7.5, C.emerald, 16);
+      label('same causal history', rx, bot[1] + 24, C.emerald);
+    } else {
+      const b1 = [rx - dr * 1.25, ry + dr * 1.15], b2 = [rx + dr * 1.25, ry + dr * 1.15];
+      arrow(L[0] - 4, L[1] + 10, b1[0] + 4, b1[1] - 10, C.coral, 2);
+      arrow(R[0] + 4, R[1] + 10, b2[0] - 4, b2[1] - 10, C.coral, 2);
+      dot(b1[0], b1[1], 6.5, C.coral, 12); dot(b2[0], b2[1], 6.5, C.coral, 12);
+      label('order-dependent finals', rx, b1[1] + 24, C.coral);
+    }
+    label('update order A vs B', rx, top[1] - 18, C.muted, 'center', 11.5);
+    hud(w, SCENES[0].eq, state.confluent ? 'Confluent  std 0.00' : 'Non-confluent  17 finals', state.confluent ? C.emerald : C.coral);
+  }
+
+  // ==================== 1. SPACETIME ====================
+  function drawSpacetime(w, h, t) {
+    const s = state.vals[1], cx = w * 0.5, cy = h * 0.52, R = Math.min(w * 0.34, h * 0.38);
+    if (s > 0.25) {
+      const ga = clamp((s - 0.25) / 0.75, 0, 1) * 0.14;
+      for (let k = -5; k <= 5; k++) {
+        const o = (k / 5) * R;
+        line(cx - R + Math.abs(o), cy + o, cx + R - Math.abs(o), cy + o, rgba(C.cyan, ga), 1);
+        line(cx + o, cy - R + Math.abs(o), cx + o, cy + R - Math.abs(o), rgba(C.cyan, ga), 1);
+      }
+    }
+    // Subtle filled active light cone rising from bottom origin
+    const wave = (t * 0.42) % 1, origY = cy + R * 0.88;
+    const wy = origY - wave * R * 1.56;
+    const wx = Math.min(origY - wy, R - Math.abs(wy - cy)) * 0.96;
+    ctx.save(); ctx.fillStyle = rgba(C.gold, 0.055);
+    ctx.beginPath(); ctx.moveTo(cx, origY); ctx.lineTo(cx - wx, wy); ctx.lineTo(cx + wx, wy); ctx.closePath(); ctx.fill(); ctx.restore();
+
+    ctx.strokeStyle = rgba(C.gold, 0.28 + s * 0.52); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx, cy - R); ctx.lineTo(cx + R, cy); ctx.lineTo(cx, cy + R); ctx.lineTo(cx - R, cy); ctx.closePath(); ctx.stroke();
+
+    // Slice BEFORE sorting by t so the entire diamond fills uniformly at every scale!
+    const count = Math.floor(lerp(18, EVENTS.length, s * s * 0.65 + s * 0.35));
+    const vis = EVENTS.slice(0, count).sort((a, b) => a.t - b.t)
+      .map(e => ({ x: cx + e.x * R * 0.92, y: cy - e.t * R * 0.92, ex: e.x, et: e.t }));
+    ctx.strokeStyle = rgba(C.cyan, lerp(0.42, 0.13, s)); ctx.lineWidth = lerp(1.3, 0.7, s);
+    for (let i = 0; i < vis.length; i++) {
+      let n = 0;
+      for (let j = i + 1; j < vis.length && n < 3; j++) {
+        const dt = vis[j].et - vis[i].et, dx = Math.abs(vis[j].ex - vis[i].ex);
+        if (dt > 0.03 && dt < lerp(0.58, 0.30, s) && dx < dt * 0.98) {
+          ctx.beginPath(); ctx.moveTo(vis[i].x, vis[i].y); ctx.lineTo(vis[j].x, vis[j].y); ctx.stroke(); n++;
+        }
+      }
+    }
+    vis.forEach(p => dot(p.x, p.y, lerp(4.0, 2.2, s), C.cyan, lerp(8, 2, s)));
+    ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 2.2; ctx.shadowColor = C.gold; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(cx - wx, wy); ctx.lineTo(cx + wx, wy); ctx.stroke(); ctx.restore();
+    line(cx, origY, cx - R * 0.80, origY - R * 0.80, rgba(C.gold, 0.5), 1.2, [4, 5]);
+    line(cx, origY, cx + R * 0.80, origY - R * 0.80, rgba(C.gold, 0.5), 1.2, [4, 5]);
+    dot(cx, origY, 5.5, C.gold, 14);
+    label('future ticks  t ↑', cx, cy - R - 14, C.muted, 'center', 11.5);
+    label('outside light cone  P_{out} = 0', cx + R * 0.66, cy + R * 0.56, rgba(C.coral, 0.86), 'left', 11.5);
+    hud(w, SCENES[1].eq, `Emergent D = ${lerp(2.14, 4.01, Math.pow(s, 0.65)).toFixed(2)}   P_{out} = 0.0`, C.emerald);
+  }
+
+  // ==================== 2. QUANTUM FORK ====================
+  function drawQuantum(w, h, t) {
+    const mode = state.qMode, phi = state.qPhi * Math.PI * 2, eps = state.qNoise;
+    const x0 = w * 0.13, x1 = w * 0.28, x2 = w * 0.56, x3 = w * 0.68, cy = h * 0.49, dy = Math.min(h * 0.18, 96);
+    line(x0, cy, x1, cy, rgba(C.fg, 0.35), 2);
+    line(x1, cy, x1, cy - dy, rgba(C.cyan, 0.35), 2); line(x1, cy - dy, x2, cy - dy, rgba(C.cyan, 0.35), 2);
+    line(x1, cy, x2, cy, rgba(C.violet, 0.35), 2); line(x2, cy, x2, cy - dy, rgba(C.violet, 0.35), 2);
+    line(x2, cy - dy, x3, cy - dy, rgba(C.emerald, 0.42), 2); line(x2, cy - dy, x2, cy - dy - 56, rgba(C.coral, 0.35), 2);
+    [[x1, cy], [x2, cy - dy]].forEach(([mx, my]) => line(mx - 12, my + 12, mx + 12, my - 12, C.fg, 3));
+    dot(x0, cy, 6, C.gold, 12); label('source', x0, cy + 24, C.muted, 'center', 11);
+
+    let pBright = 0.5, sBell = 2.0;
+    if (mode === 'phase') {
+      pBright = 0.5 * (1 + Math.cos(phi)); sBell = 2.828;
+      [0, 1].forEach(arm => {
+        ctx.strokeStyle = arm ? C.violet : C.cyan; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60, px = lerp(x1, x2, u);
+          const py = (arm ? cy : cy - dy) + Math.sin(u * 14 - t * 5 + (arm ? phi : 0)) * 10;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+      const a1 = -t * 2.2, a2 = a1 + Math.PI + phi, ax = x2 + 38, ay = cy - dy - 42;
+      arrow(ax, ay, ax + Math.cos(a1) * 21, ay + Math.sin(a1) * 21, C.cyan, 2.2, 7);
+      arrow(ax, ay, ax + Math.cos(a2) * 21, ay + Math.sin(a2) * 21, C.violet, 2.2, 7);
+    } else {
+      const u = (t * 0.65) % 1, upper = Math.floor(t * 0.65) % 2 === 0;
+      let px, py;
+      if (u < 0.25) { px = lerp(x0, x1, u / 0.25); py = cy; }
+      else if (u < 0.75) {
+        const k = (u - 0.25) / 0.5;
+        if (upper) { px = k < 0.3 ? x1 : lerp(x1, x2, (k - 0.3) / 0.7); py = k < 0.3 ? lerp(cy, cy - dy, k / 0.3) : cy - dy; }
+        else { px = k < 0.7 ? lerp(x1, x2, k / 0.7) : x2; py = k < 0.7 ? cy : lerp(cy, cy - dy, (k - 0.7) / 0.3); }
+      } else { px = lerp(x2, x3, (u - 0.75) / 0.25); py = cy - dy; }
+      dot(px, py, 6.5, C.gold, 16);
+      if (mode === 'sd') {
+        sBell = 2 + 0.828 * Math.exp(-eps * 4.5); pBright = 0.5 * (1 + Math.exp(-eps * 4.5));
+        const bbx = (x0 + x2) * 0.5, bby = cy + dy * 1.05;
+        ctx.save(); ctx.setLineDash([5, 6]); ctx.strokeStyle = rgba(eps > 0.05 ? C.coral : C.gold, 0.78 - eps * 0.4); ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(bbx, bby); ctx.quadraticCurveTo(x0, bby, x0, cy + 8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bbx, bby); ctx.quadraticCurveTo(x2, bby, x2, cy - dy + 14); ctx.stroke(); ctx.restore();
+        dot(bbx, bby, 7, C.gold, 18);
+        label('common Big Bang past (0.046 bits)', bbx, bby + 22, eps > 0.05 ? C.coral : C.gold, 'center', 11.5);
+      }
+    }
+    const pDark = 1 - pBright;
+    dot(x3, cy - dy, 6 + pBright * 5, C.emerald, pBright * 18);
+    label(`Bright ${Math.round(pBright * 100)}%`, x3 + 13, cy - dy + 4, C.emerald, 'left', 12);
+    dot(x2, cy - dy - 56, 5 + pDark * 4, pDark < 0.05 ? C.muted : C.coral, pDark * 12);
+    label(`Dark ${Math.round(pDark * 100)}%`, x2 - 14, cy - dy - 52, pDark < 0.05 ? C.muted : C.coral, 'right', 12);
+
+    const gx = w * 0.84, gy = h * 0.52, gr = Math.min(w * 0.095, h * 0.21);
+    const frac = clamp((sBell - 1) / 2.2, 0, 1);
+    const gCol = sBell > 2.05 ? (mode === 'sd' && eps > 0.05 ? C.coral : C.cyan) : C.muted;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = rgba(C.fg, 0.14); ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(gx, gy, gr, Math.PI * 0.8, Math.PI * 2.2); ctx.stroke();
+    ctx.strokeStyle = gCol; ctx.beginPath(); ctx.arc(gx, gy, gr, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * frac)); ctx.stroke();
+    const a2 = Math.PI * (0.8 + 1.4 * (1 / 2.2));
+    line(gx + Math.cos(a2) * (gr - 10), gy + Math.sin(a2) * (gr - 10), gx + Math.cos(a2) * (gr + 10), gy + Math.sin(a2) * (gr + 10), C.coral, 2);
+    ctx.fillStyle = C.fg; ctx.font = `600 22px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(sBell.toFixed(2), gx, gy + 8);
+    label('Bell S', gx, gy - 18, C.muted, 'center', 11.5);
+    label(mode === 'sd' && eps > 0.05 ? `FTL leak ${(eps * 0.1).toFixed(3)}` : 'ceiling 2.00', gx, gy + gr * 0.88, mode === 'sd' && eps > 0.05 ? C.coral : C.muted, 'center', 11.5);
+    hud(w, SCENES[2].eq, mode === 'bits' ? 'Classical bits  S ≤ 2.00' : mode === 'phase' ? 'Unitary QCA  S = 2.83' : `Superdet.  S = ${sBell.toFixed(2)}`, gCol);
+  }
+
+  // ==================== 3. GRAVITY ====================
+  function drawGravity(w, h, t) {
+    const M = state.vals[3], cx = w * 0.5, cy = h * 0.52, sp = Math.min(w * 0.068, h * 0.115);
+    const phi = (dx, dy) => M * 0.68 * Math.exp(-(dx * dx + dy * dy) / (sp * sp * 7.5));
+    const pt = (ix, iy) => {
+      const bx = cx + ix * sp, by = cy + iy * sp, d = Math.hypot(bx - cx, by - cy) + 1e-4;
+      const p = phi(bx - cx, by - cy), pull = p * sp * 0.55;
+      return [bx - ((bx - cx) / d) * pull, by - ((by - cy) / d) * pull, 1 - p];
+    };
+    ctx.strokeStyle = rgba(C.cyan, 0.13); ctx.lineWidth = 1;
+    for (let j = -2.5; j <= 2.5; j++) {
+      ctx.beginPath(); for (let i = -5; i <= 5; i += 0.25) { const [x, y] = pt(i, j); i === -5 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+    }
+    for (let i = -5; i <= 5; i++) {
+      ctx.beginPath(); for (let j = -2.5; j <= 2.5; j += 0.25) { const [x, y] = pt(i, j); j === -2.5 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+    }
+    for (let i = -4; i <= 4; i++) for (let j = -2; j <= 2; j++) {
+      if (i === 0 && j === 0 && M > 0.08) continue;
+      const [x, y, rate] = pt(i, j), r = 9.5, slow = rate < 0.72;
+      ctx.strokeStyle = rgba(slow ? C.gold : C.cyan, 0.42); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      const ang = t * 3.4 * rate - Math.PI / 2;
+      line(x, y, x + Math.cos(ang) * (r - 2), y + Math.sin(ang) * (r - 2), slow ? C.gold : rgba(C.cyan, 0.78), 1.6);
+    }
+    if (M > 0.02) {
+      ctx.save(); ctx.setLineDash([4, 6]); ctx.strokeStyle = rgba(C.violet, 0.45 * M); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, sp * (1.2 + M * 0.4), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, sp * (0.9 + M * 0.7));
+      g.addColorStop(0, rgba(C.gold, 0.95)); g.addColorStop(0.35, rgba(C.gold, 0.35 * M)); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, sp * 1.7, 0, Math.PI * 2); ctx.fill();
+      dot(cx, cy, 8 + M * 10, C.gold, 22);
+    }
+    const u = (t * 0.28) % 1, xS = cx - sp * 5.2, xE = cx + sp * 5.2;
+    [-1.45, 1.45].forEach(b => {
+      ctx.strokeStyle = rgba(C.emerald, 0.8); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let k = 0; k <= 80; k++) {
+        const f = k / 80, rx = lerp(xS, xE, f);
+        const ry = cy + b * sp - M * Math.sign(b) * sp * 0.72 * Math.exp(-Math.pow((rx - cx) / (sp * 2.5), 2));
+        k === 0 ? ctx.moveTo(rx, ry) : ctx.lineTo(rx, ry);
+      }
+      ctx.stroke();
+      const fu = clamp(u - M * 0.14 * (0.5 + 0.5 * Math.tanh((u - 0.5) * 4)), 0, 1);
+      const px = lerp(xS, xE, fu);
+      dot(px, cy + b * sp - M * Math.sign(b) * sp * 0.72 * Math.exp(-Math.pow((px - cx) / (sp * 2.5), 2)), 5.5, C.emerald, 14);
+    });
+    const refY = cy - sp * 2.75;
+    line(xS, refY, xE, refY, rgba(C.fg, 0.18), 1.2, [4, 6]);
+    dot(lerp(xS, xE, u), refY, 4, C.fg, 8);
+    label('flat clock reference', xE, refY - 10, C.muted, 'right', 11);
+    hud(w, SCENES[3].eq, `Shapiro lag +${(M * 12.47).toFixed(2)}   GR err 0.03%`, C.emerald);
+  }
+
+  // ==================== 4. BLACK HOLES ====================
+  function drawBlackHoles(w, h, t) {
+    const ev = state.vals[4], cx = w * 0.34, cy = h * 0.53;
+    const formed = clamp((ev - 0.15) / 0.28, 0, 1), evap = clamp((ev - 0.43) / 0.57, 0, 1);
+    const rHor = Math.min(w * 0.16, h * 0.27) * lerp(1.15, 1.0, formed) * lerp(1.0, 0.58, evap);
+
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * Math.PI * 2 + 0.26;
+      const rr = rHor + 34, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+      ctx.strokeStyle = rgba(C.gold, 0.32); ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(x, y, 7.2, 0, Math.PI * 2); ctx.stroke();
+      const ang = t * 2.4 * (1 - 0.85 * formed);
+      line(x, y, x + Math.cos(ang) * 5.2, y + Math.sin(ang) * 5.2, C.gold, 1.2);
+    }
+    ctx.fillStyle = rgba('#03050a', 0.92 * formed); ctx.beginPath(); ctx.arc(cx, cy, rHor, 0, Math.PI * 2); ctx.fill();
+    const coreR = Math.max(10, rHor * 0.24);
+    const cg = ctx.createRadialGradient(cx, cy, 1, cx, cy, coreR * 2.1);
+    cg.addColorStop(0, rgba(C.emerald, 0.85)); cg.addColorStop(0.5, rgba(C.cyan, 0.28)); cg.addColorStop(1, 'transparent');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, coreR * 2.1, 0, Math.PI * 2); ctx.fill();
+    dot(cx, cy, coreR * 0.52, C.emerald, 14);
+    label('regular Planck core', cx, cy + coreR + 18, rgba(C.emerald, 0.9), 'center', 11);
+
+    const nBits = Math.max(12, Math.round(lerp(42, 18, evap)));
+    ctx.strokeStyle = rgba(C.coral, 0.35 + formed * 0.5); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, rHor, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < nBits; i++) {
+      const a = (i / nBits) * Math.PI * 2 + t * 0.12 * (1 - formed * 0.85);
+      ctx.save(); ctx.translate(cx + Math.cos(a) * rHor, cy + Math.sin(a) * rHor); ctx.rotate(a);
+      ctx.fillStyle = i % 2 === 0 ? C.cyan : rgba(C.cyan, 0.55); ctx.fillRect(-3.2, -3.2, 6.4, 6.4); ctx.restore();
+    }
+    label('surface bits  A / 4ℓ_P^2', cx, cy - rHor - 54, C.cyan, 'center', 11.5);
+    if (evap > 0.05) for (let i = 0; i < 6; i++) {
+      const ph = (t * 0.55 + i / 6) % 1, a = i * 1.05 + 0.4, rr = rHor + 10 + ph * 80;
+      dot(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 3.2, rgba(C.emerald, (1 - ph) * 0.9), 8);
+    }
+
+    // Physically exact Page curve: tracks Hawking linear rise until Page time (0.5), then returns cleanly to 0!
+    const px0 = w * 0.62, px1 = w * 0.90, py0 = h * 0.72, py1 = h * 0.28;
+    axes(px0, px1, py0, py1, 'evaporation time', 'S_{rad}');
+    line(px0, py0, px1, py1, rgba(C.coral, 0.8), 2, [5, 6]);
+    label('Hawking (loss)', px1, py1 - 10, C.coral, 'right', 11);
+
+    const pageS = (f) => Math.min(f, 1 - f) - 0.045 * Math.exp(-Math.pow((f - 0.5) * 9, 2));
+    ctx.strokeStyle = C.emerald; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const f = i / 60, x = lerp(px0, px1, f), y = lerp(py0, py1, clamp(pageS(f), 0, 1));
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    label('Page curve (unitary)', lerp(px0, px1, 0.52), lerp(py0, py1, 0.56), C.emerald, 'center', 11.5);
+    dot(lerp(px0, px1, evap), lerp(py0, py1, clamp(pageS(evap), 0, 1)), 6, C.gold, 14);
+    hud(w, SCENES[4].eq, 'Core K_{max} = 24 / ℓ^4   S_{final} = 0', C.emerald);
+  }
+
+  // ==================== 5. DARK MATTER ====================
+  function drawDarkMatter(w, h, t) {
+    const sc = state.vals[5], fBec = 1 / (1 + Math.exp((sc - 0.5) * 14));
+    const cx = w * 0.35, cy = h * 0.51, R = Math.min(w * 0.21, h * 0.33);
+    if (fBec > 0.03) {
+      ctx.save(); ctx.globalAlpha = fBec;
+      for (let k = 0; k < 5; k++) {
+        const rr = ((t * 0.35 + k / 5) % 1) * R * 1.15;
+        ctx.strokeStyle = rgba(C.violet, (1 - rr / (R * 1.15)) * 0.58); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.stroke();
+      }
+      [0, 1].forEach(arm => {
+        ctx.strokeStyle = rgba(C.cyan, 0.75); ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const u = i / 50, ang = arm * Math.PI + u * 3.4 - t * 0.85, rr = u * R * 0.82;
+          const x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr * 0.62;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      dot(cx, cy, 9, C.gold, 18);
+      label('coherent superfluid phonon halo', cx, cy + R + 18, C.violet, 'center', 11.5);
+      ctx.restore();
+    }
+    if (1 - fBec > 0.03) {
+      ctx.save(); ctx.globalAlpha = 1 - fBec;
+      const sep = (0.58 + 0.32 * (0.5 + 0.5 * Math.sin(t * 0.65))) * R;
+      const gg = ctx.createRadialGradient(cx, cy, 4, cx, cy, R * 0.62);
+      gg.addColorStop(0, rgba(C.coral, 0.82)); gg.addColorStop(0.55, rgba(C.coral, 0.2)); gg.addColorStop(1, 'transparent');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, Math.PI * 2); ctx.fill();
+      label('shocked baryonic gas', cx, cy + R * 0.56, C.coral, 'center', 11.5);
+      DM_PARTS.forEach(p => dot(cx + p.side * sep + p.ox * R, cy + p.oy * R, p.sz, C.violet, 7));
+      label('dark particles pass through', cx - sep, cy - R * 0.50, C.violet, 'center', 11.5);
+      label('Δx = 4.73 offset', cx + sep, cy - R * 0.50, C.violet, 'center', 11.5);
+      ctx.restore();
+    }
+    const px0 = w * 0.64, px1 = w * 0.90, py0 = h * 0.72, py1 = h * 0.30;
+    axes(px0, px1, py0, py1, 'radius r', 'v(r)');
+    ctx.save(); ctx.setLineDash([5, 6]); ctx.strokeStyle = rgba(C.muted, 0.76); ctx.lineWidth = 1.9; ctx.beginPath();
+    for (let i = 1; i <= 60; i++) {
+      const u = i / 60, vn = 0.54 * Math.sqrt(u / Math.pow(u * u + 0.08, 1.5)) * 0.48;
+      const x = lerp(px0, px1, u), y = lerp(py0, py1, clamp(vn, 0, 0.95));
+      i === 1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke(); ctx.restore();
+    label('Newton (visible)', px1, lerp(py0, py1, 0.22), C.muted, 'right', 11);
+    ctx.strokeStyle = C.emerald; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 1; i <= 60; i++) {
+      const u = i / 60, v = 0.78 * (1 - Math.exp(-u * 6.5));
+      const x = lerp(px0, px1, u), y = lerp(py0, py1, v);
+      i === 1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    label('flat curve (BTFR 4.00)', px1, lerp(py0, py1, 0.86), C.emerald, 'right', 11.5);
+    hud(w, SCENES[5].eq, `BEC condensate  ${Math.round(fBec * 100)}%`, fBec > 0.5 ? C.violet : C.coral);
+  }
+
+  // ==================== 6. DARK ENERGY ====================
+  function drawDarkEnergy(w, h, t) {
+    const L = state.vals[6], cx = w * 0.34, cy = h * 0.51, rMax = Math.min(w * 0.20, h * 0.33);
+    const rHor = lerp(rMax * 0.48, rMax, L);
+    ctx.strokeStyle = rgba(C.cyan, 0.65); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, rHor, 0, Math.PI * 2); ctx.stroke();
+    const nBits = Math.round(lerp(22, 56, L));
+    for (let i = 0; i < nBits; i++) {
+      const a = (i / nBits) * Math.PI * 2 + t * 0.08;
+      dot(cx + Math.cos(a) * rHor, cy + Math.sin(a) * rHor, 2.5, C.cyan, 6);
+    }
+    for (let k = 0; k < 14; k++) {
+      const a = k * 2.39996, ph = (k * 0.17 + t * 0.14) % 1, rr = Math.pow(ph, 1.35) * rHor * 0.86;
+      dot(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 2.5 + ph * 1.4, rgba(C.gold, 1 - ph * 0.7), 6);
+    }
+    label('cosmic horizon  L_H', cx, cy + rHor + 20, C.cyan, 'center', 11.5);
+
+    const bx0 = w * 0.65, bx1 = w * 0.80, base = h * 0.74, top = h * 0.24, barW = 46;
+    line(bx0 - 40, base, bx1 + 84, base, rgba(C.fg, 0.22), 1.2);
+    const qg = ctx.createLinearGradient(0, top - 16, 0, base);
+    qg.addColorStop(0, rgba(C.coral, 0.12)); qg.addColorStop(0.25, C.coral); qg.addColorStop(1, rgba(C.coral, 0.74));
+    ctx.fillStyle = qg; ctx.fillRect(bx0 - barW / 2, top - 10, barW, base - (top - 10));
+    label('Naive QFT', bx0, base + 20, C.coral, 'center', 12);
+    label('10^{122} ×', bx0, top - 18, C.coral, 'center', 12);
+
+    const holH = lerp(168, 56, L);
+    ctx.fillStyle = C.emerald; ctx.fillRect(bx1 - barW / 2, base - holH, barW, holH);
+    label('Horizon Bound', bx1, base + 20, C.emerald, 'center', 12);
+    label(L > 0.72 ? '1.46× obs' : '∝ 1 / L_H^2', bx1, base - holH - 12, C.emerald, 'center', 11.5);
+
+    const obsY = base - 44;
+    line(bx0 - 36, obsY, bx1 + barW / 2 + 6, obsY, rgba(C.fg, 0.62), 1.4, [4, 5]);
+    label('observed', bx1 + barW / 2 + 12, obsY + 4, C.fg, 'left', 11.5);
+    const rd = L > 0.78 ? 'I_H = 2.27×10^{122} bits   w_0 ≈ −0.92' : `I_H ≈ 10^{${lerp(116, 122.4, L).toFixed(1)}} bits   w_0 ≈ −0.92`;
+    hud(w, SCENES[6].eq, rd, C.emerald);
+  }
+
+  const DRAW = [drawFoundation, drawSpacetime, drawQuantum, drawGravity, drawBlackHoles, drawDarkMatter, drawDarkEnergy];
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.parentElement.getBoundingClientRect();
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    if (state.playing) state.t += dt;
+    state.fade = Math.min(1, state.fade + dt * 4.2);
+    const w = cv.parentElement.clientWidth, h = cv.parentElement.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    ctx.save(); ctx.globalAlpha = state.fade; DRAW[state.scene](w, h, state.t); ctx.restore();
+    requestAnimationFrame(frame);
+  }
+  renderControls(); openMath(state.mathOpen); resize(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

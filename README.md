@@ -35,6 +35,7 @@ An intensive theoretical, computational, and machine-checked formal verification
 | [`COMPUTATIONAL_SPACETIME.md`](COMPUTATIONAL_SPACETIME.md) | CS information/state-update ontology ('t Hooft CA, QCA, Wolfram causal-invariant rewriting, Lorentzian IKKT 3+1D emergence) & master predictions table |
 | [`SUPERDETERMINISTIC_SPACETIME.md`](SUPERDETERMINISTIC_SPACETIME.md) | Full Superdeterministic Ontological Mode (Hall $2+6D_{\text{TV}}$ tight no-signaling model, 't Hooft cogwheel Born rule, deterministic GR geodesics, BMV equivalence & fine-tuning audit) |
 | [`AUDIT.md`](AUDIT.md) | Complete formal epistemic audit of all 28 experiments, 560 Lean 4 theorems, axiom hygiene, and 19 failure modes |
+| [`explainer/index.html`](explainer/index.html) | Minimal 3Blue1Brown-style interactive 7-scene visual explainer (Foundation $\to$ Spacetime $\to$ Quantum $\to$ Gravity $\to$ Black Holes $\to$ Dark Matter $\to$ Dark Energy) |
 | `experiments/` | 28 deterministic, self-contained Python 3 / NumPy / SciPy simulations + zero-dependency dark-mode plotting library (`darkplot.py`) |
 | `plots/` | 31 visually inspected publication-grade dark-mode PNG figures (`exp1_*` through `exp28_*`) |
 | `results/` | Raw reproducible JSON numerical artifacts for all 28 experiments (`exp1_data.json` – `exp28_data.json`) |
