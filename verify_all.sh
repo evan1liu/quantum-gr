@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducibility & Verification Harness for Quantum-to-GR Research Repository
+# Reproducibility & Verification Harness for quantum-gr (Discrete State-Machine & Emergent Spacetime)
 # Usage:
 #   ./verify_all.sh           # Zero-cache Lean 4 build (590/590 theorems) + Python/JSON/PNG integrity audit
 #   ./verify_all.sh --run-all # Also re-executes all 29 numerical experiments from scratch

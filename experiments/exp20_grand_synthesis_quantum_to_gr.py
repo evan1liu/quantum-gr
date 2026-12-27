@@ -1,4 +1,4 @@
-"""Exp 20: Grand 61-Decade Multi-Scale Synthesis of Quantum-to-GR, Beyond-GR, Computational & Superdeterministic Spacetime Across All 29 Experiments + 590 Lean Theorems."""
+"""Exp 20: Grand 61-Decade Multi-Scale Synthesis — State-Machine Spacetime, Emergent QM, GR & Dark Sector Across All 29 Experiments + 590 Lean Theorems."""
 from __future__ import annotations
 import json, math, os, sys, time
 from typing import Any, Dict, List
@@ -130,7 +130,7 @@ def run_synthesis() -> Dict[str, Any]:
 
 def make_plot(d: Dict[str, Any]) -> None:
     fig = Figure(2, 2, width=1640, height=1180,
-                 suptitle="Exp 20: Grand Multi-Scale Synthesis — Quantum-to-GR, Computational & Superdeterministic Spacetime",
+                 suptitle="Exp 20: Grand Multi-Scale Synthesis — State-Machine Spacetime, Emergent QM, GR & Dark Sector",
                  subtitle="Live Quantitative Audit Across All 29 Numerical Experiments + 590 Zero-Sorry Machine-Checked Lean 4 Theorems")
     # Panel (a): Measured vs Analytical Theory Scaling Exponents Across All 29 Experiments
     exps = d["exponents"]

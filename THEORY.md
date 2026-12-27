@@ -1,6 +1,6 @@
 # Theoretical Framework: Micro-to-Macro Convergence from Quantum Mechanics to General Relativity (`THEORY.md`)
 
-> **Owner's Core Thesis:** *"Big things are composed of small things, so quantum physics must always be true, and as you go to larger and larger scales it slowly converges into the equations of General Relativity."*
+> **Scope (Emergent QM $\to$ GR Layer; Stage 1 Historical Framing):** Originally formulated under the Wave 1 hypothesis that quantum mechanics is fundamental and scales up to General Relativity (*"Big things are composed of small things..."*). The project subsequently pivoted in Waves 12–14 to a pure **information/data, discrete states, and state-updating rules ($s(t+1)=F(s(t))$) foundation** with space and time emergent (see [`README.md`](README.md), [`COMPUTATIONAL_SPACETIME.md`](COMPUTATIONAL_SPACETIME.md), and [`SUPERDETERMINISTIC_SPACETIME.md`](SUPERDETERMINISTIC_SPACETIME.md)). This document remains the formal mathematical reference for the **emergent quantum-to-GR convergence layer** and its no-go theorems.
 
 This document formalizes that thesis mathematically, unifies the four strongest known physical mechanisms connecting microscopic quantum systems to macroscopic General Relativity (GR), analyzes the precise no-go theorems that constrain naive emergence, and defines the exact quantitative predictions tested numerically in `experiments/` and machine-checked in `lean/`.
 

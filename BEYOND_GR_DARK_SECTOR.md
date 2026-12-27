@@ -1,6 +1,6 @@
 # Beyond Einstein's GR: Quantum Scale-Up Explanations for Dark Matter & Dark Energy (`BEYOND_GR_DARK_SECTOR.md`)
 
-> **Owner's Extended Hypothesis:** *"Also, it's possible that Einstein's GR is wrong — assume this as a possibility, and also explore how quantum mechanics scaling up could explain what we perceive as dark energy and dark matter."*
+> **Scope (Beyond-GR Precision Windows & Dark Sector; Wave 4 Origin):** Analyzes where Einstein's General Relativity can fail empirically and how emergent macroscopic quantum / information-bound mechanisms explain Dark Matter and Dark Energy. Originally launched in Wave 4 under the QM scale-up hypothesis and now integrated into the unified **discrete state-update baseline** (`s(t+1) = F(s(t))`, finite cosmic horizon memory $I_H = \pi(L_H/\ell_P)^2$, and hidden-sector superfluid condensates; see [`README.md`](README.md) and [`COMPUTATIONAL_SPACETIME.md`](COMPUTATIONAL_SPACETIME.md)).
 
 **Epistemic Stance:** Everything in this document follows the strict five-tier honesty standard of [`AUDIT.md`](AUDIT.md). We do **not** assume Einstein's General Relativity (GR) is sacred, nor do we assume any single modified-gravity or dark-sector proposal is proven. Instead, we ask a precise scientific question:
 

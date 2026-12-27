@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Converting the Unified Quantum-to-GR System to Superdeterministic Mode
+## 1. Superdeterministic Mode on the State-Machine Baseline
 
 In standard Quantum Mechanics (`Exp 1–27`), microstates evolve via complex unitary amplitudes and measurement settings $(a, b)$ are statistically independent of pre-existing hidden variables ($\rho(\lambda \mid a, b) = \rho(\lambda)$, $D_{\text{TV}} = 0$). In **Superdeterministic Ontological Mode (`Exp 28`, Lean Wave 13)**, we replace fundamental Hilbert-space amplitudes at the bottom layer with **four explicit deterministic building blocks**:
 
