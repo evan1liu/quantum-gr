@@ -18,12 +18,13 @@ import QuantumGR.PageWoottersAndComplexity
 import QuantumGR.AsymptoticSafetyAndWEP
 import QuantumGR.SingularityResolutionAndSwampland
 import QuantumGR.ComputationalSpacetime
+import QuantumGR.SuperdeterministicSpacetime
 
 /-!
 # QuantumGR.Audit
 
 Exhaustive axiom audit across EVERY single public theorem in the `QuantumGR`
-formal verification suite (530 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11 + 30 W12).
+formal verification suite (560 theorems total: 220 W1 + 37 W2 + 57 W3 + 18 W4 + 20 W5 + 19 W6 + 31 W7 + 19 W8 + 29 W9 + 30 W10 + 20 W11 + 30 W12 + 30 W13).
 Run via:
   `lake env lean QuantumGR/Audit.lean`
 Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
@@ -639,3 +640,37 @@ Every theorem must depend ONLY on standard Lean axioms (`propext`, `Quot.sound`,
 #print axioms QuantumGR.compDE_mul_horizonBits_invariant
 #print axioms QuantumGR.qca_quad_lt_linear_dispersion
 #print axioms QuantumGR.hogan_gt_quadratic_strain
+
+-- ============================================================================
+-- 21. QuantumGR.SuperdeterministicSpacetime (30 public theorems — Wave 13)
+-- ============================================================================
+#print axioms QuantumGR.tvDist_nonneg
+#print axioms QuantumGR.tvDist_symm
+#print axioms QuantumGR.tvDist_self
+#print axioms QuantumGR.abs_corr_sub_le_two_tvDist
+#print axioms QuantumGR.bell_anchor_abs_le_two
+#print axioms QuantumGR.hall_chsh_universal_upper_bound
+#print axioms QuantumGR.hall_tsirelson_necessity
+#print axioms QuantumGR.sdModel_weight_nonneg
+#print axioms QuantumGR.sdModel_weight_sum_one
+#print axioms QuantumGR.sdModel_marginal_A0_zero
+#print axioms QuantumGR.sdModel_marginal_A1_zero
+#print axioms QuantumGR.sdModel_marginal_B0_zero
+#print axioms QuantumGR.sdModel_marginal_B1_zero
+#print axioms QuantumGR.sdModel_chsh_exact
+#print axioms QuantumGR.sdModel_pr_box_at_third
+#print axioms QuantumGR.sdModel_tvDist_exact
+#print axioms QuantumGR.sdModel_asymmetric_perturbation_signaling
+#print axioms QuantumGR.detStep_add
+#print axioms QuantumGR.detStep_bijective_left_inv
+#print axioms QuantumGR.ontoState_sum_one
+#print axioms QuantumGR.ontoState_exclusive
+#print axioms QuantumGR.permOp_ontoState
+#print axioms QuantumGR.sdVisibility_bounds
+#print axioms QuantumGR.sdChaoticMixing_strict_decay
+#print axioms QuantumGR.invariantSet_blocks_counterfactual
+#print axioms QuantumGR.clockAccum_err_lt_one
+#print axioms QuantumGR.clockAccum_scaled_err_bound
+#print axioms QuantumGR.clockAccum_shapiro_pos
+#print axioms QuantumGR.clockAccum_shapiro_monotone
+#print axioms QuantumGR.bmv_sd_mimics_quantum_iff
